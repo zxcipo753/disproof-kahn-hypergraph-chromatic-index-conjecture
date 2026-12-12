@@ -36,9 +36,9 @@ index \(D\) and chromatic index at least \((1+1/247737603)D\).
 This disproves Kahn's conjecture on the asymptotic agreement of the
 list, ordinary and fractional chromatic indices. The fractional coloring
 uses six perfect matchings of the Petersen graph at each of \(D/3\)
-coordinates. Tests for linearity and intersection force almost every
-edge of a given color in these graphs to belong to a single coordinate,
-with an error controlled by the vertices missed by that color.
+coordinates. Tests for linearity and intersection assign each matching a coordinate
+and bound the number of its Petersen edges from other coordinates by a
+constant times the number of designated vertices it misses.
 The linear gap persists when each multiplicity is either one or at
 least \(D/8\). With all multiplicities at least \(D/8\) we obtain an
 ordinary excess of order at least \(\sqrt D\), and on cubic bipartite
@@ -625,6 +625,12 @@ at most one elsewhere. The light triples are linear by
 \(D\), so restricting the fractional coloring gives \(F(\HL)=D\).
 Now \(C_3(\HL)=1\), and \textup{(H1)} with \(\gamma=1\) applied to
 \(\HL\) gives the asserted list estimate~\cite{pw}.
+In fact, every light job joins two endpoints whose coordinate sets
+intersect in a single coordinate by~\eqref{eq:unique}, so the sum of
+their sizes is at most \(q+1\); since its private third point creates
+no conflicts, each light job meets at most \(3(q+1)-2=D+1\) other
+light jobs, yielding the direct greedy bound \(\chi'_\ell(\HL)\le D+2\)
+without appealing to~\cite{pw}.
 For each fixed \(0<\gamma<1\) the cutoff \(m\ge D^{1-\gamma}\)
 selects exactly \(\HH\) once \(D^\gamma\ge8\) and \(D>1\).
 
@@ -946,10 +952,12 @@ in which that color is eligible.
 
 \begin{proposition}\label{prop:sample}
 Let the block sizes satisfy \(m_v\ge m_*>0\) and let \(F\) be the
-fractional chromatic number of the blow-up. For \(0<\eta\le1\),
-trim each list to \(k=\lceil(1+\eta)F\rceil\) entries. If \(J\)
-is the number of distinct pairs consisting of a support vertex and
-a trimmed list occurring in its block, a list coloring exists whenever
+fractional chromatic number of the blow-up. Fix \(0<\eta\le1\),
+assume every initial list has size at least
+\(k=\lceil(1+\eta)F\rceil\), and trim each list to \(k\) entries.
+If \(J\) is the number of distinct pairs consisting of a support
+vertex and a trimmed list occurring in its block, a list coloring
+exists whenever
 \begin{equation}\label{eq:sample}
  J\exp(-\eta^2m_*/4)<1 .
 \end{equation}
@@ -976,10 +984,15 @@ common eligible color.
 
 For a bipartite support graph with an edge and uniform demand \(b\),
 choose a random shore for each color. Now it suffices to count
-distinct \emph{shore} and list pairs. If their number \(J\) satisfies
-\(\log J=o(b)\), then \(\eta=3\sqrt{(1+\log J)/b}\) tends to zero
-and satisfies \eqref{eq:sample}. Both list models thus have cost
-\(2b+o(b)\), regardless of the number of repetitions.
+distinct \emph{shore} and trimmed-list pairs. Let \(J_0\) be the
+number of distinct pairs consisting of a shore and an initial list,
+and apply the same trimming rule to identical pairs so that
+\(J\le J_0\). For assignment families with \(\log J_0=o(b)\),
+setting \(\eta=3\sqrt{(1+\log J_0)/b}\) gives \(\eta\to0\) (so
+\(\eta\le1\) for all sufficiently large \(b\)) and satisfies
+\eqref{eq:sample} whenever every initial list has size at least
+\(\lceil 2(1+\eta)b\rceil=2b+o(b)\). Both list models thus succeed at
+list size \(2b+o(b)\), regardless of the number of repetitions.
 
 The size dependence is essential to this sampling argument. For
 \(N\) disjoint support edges of equal demand \(b\), choose one end
@@ -1080,7 +1093,7 @@ nor establish the general estimates by computation.
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{99}
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 
 \bibitem{atv}
 N.~Alon, Z.~Tuza and M.~Voigt,

@@ -769,7 +769,8 @@ def controls(P, pm, lam, G, groups, fano_cert, aligned):
     negative("duplicated perfect matching", "perfect marginals", check_perfects, P,
              pm[:-1] + [pm[0]])
     negative("shift collision", "shift coloring", list, light_geometry(P, [0] * 10, 2))
-    negative("shift out of range", "shift range", list, light_geometry(P, lam + [4], 2))
+    negative("shift out of range", "shift range", list,
+             light_geometry(P, [lam[0] + 4] + lam[1:], 2))
     negative("two common modes", "mode intersection", mode_check, 3, 3, 0)
     negative("wrong common mode", "mode intersection", mode_check, 3, 1, 1)
     negative("overlapping cells", "overlapping truth sets", partition, [3, 2], 3)
