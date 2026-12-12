@@ -1,0 +1,1150 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{microtype,booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\HH}{H_{\mathrm{heavy}}}
+\newcommand{\HL}{H_{\mathrm{light}}}
+\DeclareMathOperator{\Var}{Var}
+
+\title{A linear gap between the chromatic and fractional chromatic indices of uniform multihypergraphs}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 13, 2026}
+\hypersetup{
+  pdftitle={A linear gap between the chromatic and fractional chromatic indices of uniform multihypergraphs},
+  pdfauthor={Qian Peng and Peiwei Wu}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed \(k\ge3\) we construct \(k\)-uniform multihypergraphs
+of arbitrarily large maximum degree \(D\) with fractional chromatic
+index \(D\) and chromatic index at least \((1+1/247737603)D\).
+This disproves Kahn's conjecture on the asymptotic agreement of the
+list, ordinary and fractional chromatic indices. The fractional coloring
+uses six perfect matchings of the Petersen graph at each of \(D/3\)
+coordinates. Tests for linearity and intersection force almost every
+edge of a given color in these graphs to belong to a single coordinate,
+with an error controlled by the vertices missed by that color.
+The linear gap persists when each multiplicity is either one or at
+least \(D/8\). With all multiplicities at least \(D/8\) we obtain an
+ordinary excess of order at least \(\sqrt D\), and on cubic bipartite
+expanders we obtain a corresponding lower bound for multiple list
+coloring.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose that a random matching of a hypergraph of maximum degree \(D\)
+contains each edge with probability \(1/D\). How many matchings are
+needed to partition the edges? At every vertex of degree \(D\) the
+random matching covers the vertex with probability one. We will use
+these simultaneous equalities to prescribe the structure of a matching
+so tightly that even a partition into slightly more than \(D\)
+matchings is impossible.
+
+Throughout, a multihypergraph \(H\) is finite. A \emph{support} is
+a distinct set occurring as an edge, and a \emph{job} is one labeled
+copy of a support. A matching consists of jobs with pairwise disjoint
+supports. Write \(d_H(S)\) for the number of jobs containing \(S\),
+\(C_j=\max_{|S|=j}d_H(S)\), and \(D=\Delta(H)=C_1\).
+The fractional chromatic index is
+\[
+ F=\chi'_f(H)=\min\left\{\sum_{L}\lambda_L \ \middle|\
+ \lambda_L\ge0,\quad \sum_{L\ni e}\lambda_L=1
+ \ \text{for every job }e\right\},
+\]
+where \(L\) ranges over matchings. One can remove any excess coverage
+of \(e\) by transferring weight from \(L\) to \(L\setminus\{e\}\).
+Thus the usual covering formulation gives the same minimum.
+
+The chromatic index \(\chi'(H)\) is the least number of matchings
+partitioning the jobs. The list chromatic index \(\chi'_\ell(H)\)
+is the least integer \(a\) such that every assignment of a list of
+\(a\) colors to each job admits a proper edge coloring from the lists.
+A matching meets a point at most once, and all lists may be identical.
+Consequently
+\[
+ D\le F\le\chi'(H)\le\chi'_\ell(H).
+\]
+Kahn proposed in~\cite{k94} and stated as
+Conjecture~1.2 in~\cite{k00} that for each fixed \(k\), on
+\(k\)-uniform hypergraphs with repeated edges allowed,
+\begin{equation}\label{eq:conj}
+ \chi'_\ell(H)\sim\chi'(H)\sim\chi'_f(H)
+ \qquad\text{as }\chi'_f(H)\longrightarrow\infty.
+\end{equation}
+
+\begin{theorem}[Disproof of Kahn's Conjecture 1.2 for triples]\label{thm:main}
+For every integer \(q\ge2\) there is a \(3\)-uniform multihypergraph
+\(H\) with \(D=F=C_2=C_3=3q\) and
+\[
+ \chi'_\ell(H)\ge\chi'(H)\ge D+\frac{D}{247\,737\,603}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+For every fixed integer \(k\ge3\) and every integer \(q\ge2\) there
+is a \(k\)-uniform multihypergraph \(H^{(k)}\) with
+\(D=F=C_2=\cdots=C_k=3q\) and
+\[
+ \chi'_\ell(H^{(k)})\ge\chi'(H^{(k)})\ge D+\frac{D}{247\,737\,603}.
+\]
+\end{corollary}
+
+\begin{proof}
+Adjoin \(k-3\) new points to each triple support, private to that
+support and shared by all its copies. Two jobs intersect precisely
+when they did before, so the three indices are unchanged. Each new
+point has degree at most \(D\). A support of multiplicity \(D\)
+witnesses equality for every codegree up to \(k\).
+\end{proof}
+
+For \(k=2\), Kahn proved \eqref{eq:conj} for multigraphs, first
+for the ordinary index~\cite{k96b} and then for lists~\cite{k00}.
+Thus \(3\) is the least uniformity at which the conjecture fails.
+The gap already occurs with a common list of
+\(D+\lfloor D/250\,000\,000\rfloor\) colors. It separates each
+integral index from \(F\) and implies no separation between the two
+integral indices.
+
+\subsection{The role of large codegrees}
+
+Pippenger and Spencer~\cite{ps} proved \(\chi'=(1+o(1))D\) for
+nearly regular hypergraphs of fixed uniformity with \(C_2=o(D)\).
+Kahn~\cite{k96a} obtained the list conclusion under the small
+codegree condition without near-regularity. For related results on
+rounding fractional matchings see~\cite{k96lp}, and for the nibble
+method see~\cite{survey}. Molloy and Reed~\cite{mr} gave quantitative
+list bounds, in particular for linear hypergraphs, in which distinct
+edges meet in at most one point. More recently, Peng and Wu~\cite{pw}
+obtained a power saving in the error above \(F\) for triples under
+either a bound on \(C_3\) or a growth condition on the graph of pairs
+of large codegree. We give the precise conditions in
+Section~\ref{sec:split}.
+
+The distinction between a triple of large multiplicity and many
+single triples through a pair is important here. A repeated triple
+requires the same set of colors at all three of its points. By
+arranging many such triples we can control \emph{which} colors are
+left at a point. Theorem~\ref{thm:split} separates the multiplicities
+into two ranges. The repeated triples alone admit a \(D\)-coloring,
+and the single triples form a linear hypergraph of list chromatic
+index \(D+o(D)\). Their union still has fractional index \(D\), yet
+requires linearly many extra colors.
+
+\subsection{How the gap arises}
+
+Give each \(i\in[q]=\{1,\ldots,q\}\) three units of fractional
+weight. At a point indexed by \(C\subseteq[q]\), the repeated triples
+will leave free exactly the units indexed by \(C\). If two such points
+have sets meeting only in \(i\), a single triple through them can use
+only the three units of \(i\). We arrange the single triples in copies
+of the Petersen graph, with a private third point on each edge. Each
+copy can use three units of fractional weight, but cannot use three
+colors.
+
+The difficulty is that an integral coloring may change all the sets
+of free colors. We assign a cost to each such change. For one color,
+regard the presence of the color on a support as a bit. At a point of
+degree \(D\) these bits sum to one unless the color misses the point.
+Sections~\ref{sec:ports} and~\ref{sec:tests} turn these equations into
+a stability statement for maps on the subsets of \([q]\). The key
+estimate in Section~\ref{sec:main} assigns an arbitrary matching to
+one coordinate. If the matching misses \(h\) of certain specified
+points, it uses at most \(4080h\) Petersen edges from other coordinates.
+In a coloring with \(D+t\) colors, each specified point contributes
+exactly \(t\) misses. Counting over the Petersen copies then forces
+\(t\) to grow linearly with \(q\).
+
+We also study what happens when every multiplicity is large.
+Theorem~\ref{thm:pure} derives an ordinary coloring obstruction from
+the integer numbers of colors assigned to the coordinates.
+Theorem~\ref{thm:cubic} gives a list obstruction even when the graph
+of intersecting supports is cubic and bipartite. Both lower bounds
+are on the square-root scale. Section~\ref{sec:sampling} gives a
+comparison bound that depends on the size of the list assignment.
+
+\section{Realizing repeated variables by triples}\label{sec:ports}
+
+A variable \(z\) has a prescribed set \(S_z\subseteq[q]\). Its
+intended value at \(i\) is \(\ind_{\{i\in S_z\}}\). A positive
+literal reads that value and a negative literal reads its complement.
+We want to impose equations requiring exactly one of several literals
+to be true. A point shared by the corresponding triples expresses one
+equation whenever the matching covers the point. To use the same
+variable many times we need to copy its value while using only three
+points per support.
+
+\begin{lemma}\label{lem:escape}
+For each \(n\ge1\) there are sixteen permutations
+\(\pi_1,\ldots,\pi_{16}\) of \([n]\) such that for every
+\(U\subseteq[n]\) of size \(1\le u\le n/2\), at least \(u\) arcs
+\((j,\pi_s(j))\) leave \(U\), counted with multiplicity.
+\end{lemma}
+
+\begin{proof}
+Choose the permutations independently and uniformly. Failure for a
+given \(U\) requires at least \(15u\) of its \(16u\) images to lie in
+\(U\). Within one permutation the probability that \(a\) specified
+images lie in \(U\) is at most \((u/n)^a\), by sampling without
+replacement. The probability of any failure at size \(u\) is at most
+\[
+ \binom nu\binom{16u}{u}(u/n)^{15u}
+ \le \bigl[144(u/n)^{14}\bigr]^u.
+\]
+Here \(\binom mu(u/m)^u\le(1+u/m)^m\le e^u<3^u\).
+The sum is less than one since \(144/2^{14}<1/2\).
+For \(n=1\) the condition is vacuous.
+\end{proof}
+
+\subsection{The supports}
+
+Give each occurrence of a literal its own \emph{port}, meaning a
+vacant position in a triple. This includes repeated occurrences and
+the ports used later at endpoints of graph edges. Omit variables with
+no occurrences. For a variable with \(n\) ports take permutations as
+in Lemma~\ref{lem:escape}, for instance the lexicographically first
+such tuple. Loops and repeated arcs are allowed.
+
+For each port \(j\) make a cycle of \(34\) nodes in the order
+\[
+ P_{j,0},N_{j,0},P_{j,1},N_{j,1},\ldots,P_{j,16},N_{j,16}.
+\]
+Each node represents a support. Each cycle edge gives a fresh point
+shared by its two ends. For every \(j\) and \(1\le s\le16\) make a
+further point shared by \(P_{j,s}\) and \(N_{\pi_s(j),s}\). Call
+these two kinds of points \emph{links}. There are \(50n\) links.
+Each node of nonzero second index now has three points, since
+\(\pi_s\) is a permutation. Use the third position of \(P_{j,0}\)
+for a positive occurrence and that of \(N_{j,0}\) for a negative
+one. Give the unused position a private point. For each equation
+put a single fresh point in all its ports. Every support has three
+distinct points, and its pair of cycle points identifies it even
+when two neighbors also share a permutation link.
+
+In the first construction \(D=3q\). The multiplicities at the two
+kinds of nodes are
+\[
+ m(P_{j,s})=3|S_z|,\qquad m(N_{j,s})=3(q-|S_z|).
+\]
+A node of multiplicity zero stays in the notation and contributes no
+job. Every link has degree \(D\). The same holds at an equation point
+whenever the sets of coordinates satisfying its literals partition
+\([q]\). For a fixed \(i\), take all positive nodes of each variable
+true at \(i\) and all negative nodes of each variable false at \(i\).
+Choosing one job at each selected node covers every link and every
+such equation point exactly once.
+
+\subsection{Reading an arbitrary matching}
+
+Designate all links and equation points, together with the endpoints
+introduced in Section~\ref{sec:main} when those are present. Private
+points are never designated. A \emph{hole} of a matching is a
+designated point it misses. The bit at a node records whether the
+matching uses one of its jobs. In particular a deleted node has bit
+zero. At a link the two bits sum to at most one, with equality
+precisely when the link is covered.
+
+\begin{lemma}\label{lem:ports}
+From any matching with \(h\) holes we can assign a value to every
+variable so that at most \(33h\) port bits disagree with their
+literals. This holds for arbitrary changes to the multiplicities,
+including deletions.
+\end{lemma}
+
+\begin{proof}
+Fix a variable. Suppose \(a\) cycle links and \(b\) permutation
+links are holes. The bits on a cycle with no cycle hole alternate.
+Give it the common value of its positive nodes, and give arbitrary
+values to the at most \(a\) defective cycles. Decode the variable by
+majority, breaking ties arbitrarily.
+
+The minority set sends at least its cardinality in arcs to the other
+side by Lemma~\ref{lem:escape}. At most \(32a\) arcs have a defective
+end, counting both directions. On an arc between sound cycles of
+different values, the positive bit at its tail equals the negative
+bit at its head. Both must therefore be zero. Each such arc accounts
+for a distinct missing link. The minority has size at most \(b+32a\).
+Allowing one further error per defective cycle gives at most
+\(b+33a\) incorrect ports. Summing proves the bound.
+\end{proof}
+
+\section{Linearity and intersection}\label{sec:tests}
+
+Let \(M=4^q\). For every \(A\subseteq[q]\) take a variable \(X_A\)
+with prescribed set \(A\). Encode an ordered pair \((A,B)\) as a
+word \(w\) of length \(q\) over \(00,01,10,11\), the two bits at each
+position recording membership in \(A\) and \(B\). Write \(C_{ab}(w)\)
+for the positions with symbol \(ab\), and put \(C(w)=C_{11}(w)=A\cap B\).
+For each word introduce four new variables \(Y_{w,ab}\) with
+prescribed sets \(C_{ab}(w)\). Suppressing \(w\) on the \(Y\)'s,
+require exactly one true literal in each row of
+\begin{equation}\label{eq:rows}
+ \begin{array}{llll}
+ Y_{00}&Y_{01}&Y_{10}&Y_{11}\\
+ Y_{10}&Y_{11}&\neg X_A\\
+ Y_{01}&Y_{11}&\neg X_B\\
+ Y_{01}&Y_{10}&\neg X_{A\triangle B}\\
+ Y_{11}&\neg X_{A\cap B}.
+ \end{array}
+\end{equation}
+Each row partitions the coordinates by its literal sets. There are
+\(4+3+3+3+2=15\) ports per word. Variables with different names
+remain distinct even if their prescribed sets agree.
+
+Fix a matching. Decode all variables by Lemma~\ref{lem:ports}, and
+write \(f(A)\) for the value of \(X_A\). A word passes if the decoded
+values satisfy all five rows. At a covered equation point exactly one
+of its actual port bits is one. Hence a failed word has an equation
+hole or an incorrect port. Different words have disjoint sets of
+equation points and occurrences, so the fraction \(\delta\) of failed
+words satisfies
+\begin{equation}\label{eq:failed}
+ \delta M\le h+33h=34h.
+\end{equation}
+For a passing word the first three rows select precisely the cell
+\((f(A),f(B))\). The last two give
+\begin{equation}\label{eq:identities}
+ f(A\triangle B)=f(A)\oplus f(B),\qquad
+ f(A\cap B)=f(A)f(B),
+\end{equation}
+where \(\oplus\) is addition modulo two.
+
+The first identity alone permits every parity. We need a single
+coordinate, and we will read the decoded function at intersections.
+For uniform independent \(A,B\), a given coordinate belongs to
+\(A\cap B\) with probability \(1/4\). A small error on uniform
+subsets need not stay small under this change of measure.
+
+\begin{lemma}\label{lem:test}
+Suppose \eqref{eq:identities} holds outside a fraction at most
+\(\delta<1/24\) of the ordered pairs. Then there is a function \(g\),
+either identically zero or \(g(A)=\ind_{\{i\in A\}}\) for some
+\(i\in[q]\), such that for independent uniform subsets \(A,B\),
+\begin{equation}\label{eq:stable}
+ \Pr[f(A)\ne g(A)]\le\delta,\qquad
+ \Pr[f(A\cap B)\ne g(A\cap B)]\le3\delta.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the Fourier argument for the linearity test of Blum, Luby
+and Rubinfeld~\cite{blr}. Put \(u(A)=(-1)^{f(A)}\),
+\(\psi_S(A)=(-1)^{|S\cap A|}\) and
+\(\widehat u(S)=\E_A u(A)\psi_S(A)\). For distinct \(S,T\), toggling
+a coordinate of \(S\triangle T\) reverses the sign of
+\(\psi_S\psi_T\). Thus the \(2^q\) characters form an orthonormal
+basis. Expanding the three factors below and using
+\(\psi_S(A\triangle B)=\psi_S(A)\psi_S(B)\) leaves only terms with
+three equal indices. We obtain
+\[
+ 1-2\delta
+ \le \E_{A,B}u(A)u(B)u(A\triangle B)
+ =\sum_S\widehat u(S)^3
+ \le\max_S\widehat u(S),
+\]
+since \(\sum_S\widehat u(S)^2=\E u^2=1\).
+For a maximizing \(S\) the parity \(g(A)=|A\cap S|\bmod 2\)
+therefore differs from \(f\) with probability at most \(\delta\).
+Using the intersection identity and allowing errors at \(A\) and
+at \(B\) gives
+\begin{equation}\label{eq:product}
+ \Pr[f(A\cap B)\ne g(A)g(B)]\le3\delta.
+\end{equation}
+
+Suppose that \(S\) contains two distinct positions. Expose all other
+symbols of \(w\) and condition on neither chosen position lying in
+\(A\cap B\), an event of probability \(9/16\). Now \(A\cap B\) is
+fixed. The two remaining symbols are independent and uniform on
+\(\{00,01,10\}\). Their bitwise sum modulo two takes the values
+\(00,01,10,11\) with respective counts \(3,2,2,2\) among the nine
+possibilities. The exposed symbols merely translate this distribution
+for \((g(A),g(B))\). Its product bit is one exactly at \(11\), so it
+differs from either prescribed bit with probability at least \(2/9\).
+The left side of \eqref{eq:product} is at least
+\((9/16)(2/9)=1/8\), contradicting \(3\delta<1/8\).
+Thus \(|S|\le1\). For both remaining possibilities
+\(g(A)g(B)=g(A\cap B)\), proving the second estimate.
+\end{proof}
+
+\section{The Petersen copies and the linear gap}\label{sec:main}
+
+We now specify the single triples, called \emph{light jobs}, and the
+additional ports through which they meet the variable supports.
+Throughout this section \(q\ge2\) and \(D=3q\).
+
+\subsection{A fractional coloring of weight three}
+
+Let \(P\) be the Petersen graph with vertices \(u_j,v_j\) for
+\(j\in\mathbb Z/5\mathbb Z\), outer edges \(u_ju_{j+1}\), inner
+edges \(v_jv_{j+2}\), and spokes \(u_jv_j\). Each perfect matching
+uses an odd number of spokes, by counting the outer vertices left
+over. Three spokes would leave two indices adjacent on both cycles,
+which is impossible. All five spokes give one matching. With just
+spoke \(j\), each remaining path on four vertices has a unique
+perfect matching. This gives five more matchings. Every spoke occurs
+twice. By rotation the ten outer occurrences and the ten inner
+occurrences are also distributed twice to each edge of their kind.
+Thus a uniform perfect matching contains each edge with probability
+\(1/3\).
+
+The complement of the five spokes consists of two \(5\)-cycles.
+For the matching with just spoke \(0\) the complementary cycles are
+\[
+ (u_0,u_1,v_1,v_4,u_4),\qquad (v_0,v_2,u_2,u_3,v_3).
+\]
+Rotation gives the other four cases. A proper \(3\)-edge-coloring
+of a cubic graph would make each color a perfect matching and the
+two other colors alternate on its complement. These odd cycles
+preclude such a coloring.
+
+\subsection{Placing the copies}
+
+Identify \(11,00,01,10\), in that order, with \(0,1,2,3\) modulo
+four. Thus \(C(w)\) is the set of zero positions. Fix a proper vertex
+coloring \(\lambda\) of \(P\) by these residues, for example by
+taking the least available residue successively at
+\(u_0,\ldots,u_4,v_0,\ldots,v_4\). Degree three suffices.
+
+Create \(10M\) distinct points \((r,w)\), one for each vertex \(r\)
+of \(P\) and word \(w\). At each such \emph{endpoint} put a negative
+port of \(X_{C(w)}\). These ten further occurrences per word are
+included when forming the cycles in Section~\ref{sec:ports}.
+For every \(i\in[q]\) and word \(z\) on the other \(q-1\) positions,
+place a copy of \(P\) on the points \((r,w_r)\), where
+\begin{equation}\label{eq:shifts}
+ w_r(i)=0,\qquad
+ w_r(j)=z(j)+\lambda(r)\pmod 4\quad(j\ne i).
+\end{equation}
+Make each edge into a single triple by adjoining its own new private
+point. Call \(i\) the \emph{mode} of this copy and of its jobs.
+
+For fixed \(i\) the \(M/4\) copies are vertex-disjoint. Indeed,
+\((r,w)\) occurs precisely when \(i\in C(w)\), and subtracting
+\(\lambda(r)\) at every other position recovers \(z\) uniquely. If \(rs\) is an
+edge, the two shifts differ, so the words cannot both vanish at any
+other position. Hence
+\begin{equation}\label{eq:unique}
+ C(w_r)\cap C(w_s)=\{i\}.
+\end{equation}
+In particular a pair of endpoints determines the mode of any edge
+between them. Within that mode the copies are disjoint and simple,
+so the light triples form a linear hypergraph.
+
+The light degree of \((r,w)\) is \(3|C(w)|\). Its negative port has
+multiplicity \(3(q-|C(w)|)\), bringing the degree to \(D\).
+With \(25M\) ports the total number of designated points is
+\begin{equation}\label{eq:sites}
+ (50\cdot25+5+10)M=1265M.
+\end{equation}
+Every one has degree \(D\), and each private point has degree at
+most \(D\). A negative node of \(X_\varnothing\) has multiplicity
+\(D\), so \(C_2=C_3=D\).
+
+\subsection{An exact fractional optimum}
+
+Choose \(i\) uniformly from \([q]\) and use the prescribed values
+at \(i\) on the variable supports, choosing a uniform label at each
+selected node. In every mode-\(i\) copy take a uniform perfect
+matching, and take no other light jobs. The endpoints of these copies
+are exactly those free of their negative ports. Since the links and
+equations are covered once, this gives a matching of the entire
+system. A node of multiplicity \(m>0\) is selected with probability
+\(m/D\), giving each of its jobs probability \(1/D\). The probability
+for a light job is \((1/q)(1/3)=1/D\). Multiplying the distribution
+by \(D\) proves \(F=D\).
+
+In fact \(6q\) matchings of weight \(1/2\) suffice. For each coordinate
+use the six perfect matchings in a common order in all its copies.
+At each node partition its labels into groups of three indexed by the
+coordinates selecting it. In the six matchings for a coordinate use
+its three labels twice each, successively. Each job now appears exactly
+twice. On the variable supports alone one obtains an ordinary
+\(D\)-coloring by using each coordinate three times, once for each
+label in its group. In this coloring each light edge has precisely
+the three colors of its mode free at both endpoints, by
+\eqref{eq:unique}.
+
+\subsection{The cost of changing the available colors}
+
+\begin{lemma}\label{lem:mode}
+Every matching with \(h\) holes can be assigned a mode \(i\) so that
+at most \(4080h\) of its light jobs have mode different from \(i\).
+The conclusion remains valid after deletion of any variable supports,
+with the same designated points.
+\end{lemma}
+
+\begin{proof}
+Decode the matching and let \(\delta\) be the fraction of failed
+words. If \(\delta<1/24\), assign the coordinate given by
+Lemma~\ref{lem:test}, choosing arbitrarily if \(g=0\). At most
+\(3\delta M\) words have \(f(C(w))\ne g(C(w))\). Mark all ten
+endpoints of each such word, and mark also any endpoint whose
+negative port is incorrect. By Lemma~\ref{lem:ports} and
+\eqref{eq:failed} the number marked is at most
+\[
+ 10\cdot3\delta M+33h\le1053h.
+\]
+At an unmarked endpoint used by a light job, \(g(C(w))=1\).
+Otherwise the negative port would have bit one and occupy that
+point. If \(g=0\), no light job can have two unmarked ends. If \(g\)
+is a coordinate, \eqref{eq:unique} forces every job with two unmarked
+ends to have that mode. Each marked point is used at most once.
+
+If \(\delta\ge1/24\), then \(M\le816h\) by \eqref{eq:failed}.
+Assign any mode. A matching uses at most \(5M\le4080h\) light jobs
+because each uses two of the \(10M\) endpoints. All arguments use
+the actual bits of the matching, with zeros at deleted nodes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Consider any coloring with \(a=D+t\) colors, allowing empty classes.
+Assign each color a mode by Lemma~\ref{lem:mode}. At most \(a/4\)
+modes receive four or more colors. Each remaining mode must use a
+color assigned elsewhere on at least one edge in \emph{each} of
+its \(M/4\) copies of \(P\), since three colors cannot suffice.
+These are distinct jobs. With \(h_c\) the holes of color \(c\),
+\begin{equation}\label{eq:count}
+ (q-a/4)M/4\le4080\sum_c h_c.
+\end{equation}
+This holds even if its left side is negative. Each designated point
+sees \(D\) distinct colors, so \(\sum_c h_c=1265Mt\) by
+\eqref{eq:sites}. Substituting \(a=3q+t\) yields
+\[
+ q\le(1+16\cdot4080\cdot1265)t=82\,579\,201t.
+\]
+Since \(D=3q\), this proves the assertion.
+\end{proof}
+
+The count applies to arbitrary color classes, including matchings
+that mix many modes. The order grows exponentially in \(D\).
+The multiplicity pattern also matters. Doubling every job would
+allow the \(6q\) matchings above to be used integrally, assigning
+the two occurrences to different copies.
+
+\section{Separating the multiplicities}\label{sec:split}
+
+For comparison, fix \(0<\gamma\le1\) and put
+\(\tau=D^{1-\gamma}\) and \(s=D^{\gamma/511}\). Let \(G_\tau\)
+be the graph on the ground points in which \(x,y\) are adjacent
+when \(d_H(\{x,y\})>\tau\). Denote its closed balls by \(B(x,r)\).
+For triples the two alternative hypotheses of
+Peng and Wu~\cite[Theorem~1]{pw} are
+\[
+ \begin{array}{ll}
+ \mathrm{(H1)} & C_3\le D^{1-\gamma},\\[2pt]
+ \mathrm{(H2)} & |B(x,2\lceil s^2\rceil+6)|\le s^{12}
+                   \quad\text{for every }x.
+ \end{array}
+\]
+Either suffices for \(\chi'_\ell\le F+O_\gamma(D^{1-\gamma/511})\),
+uniformly in the order. The exponent denominator in rank three is
+\((\lfloor3/2\rfloor+6)(3^2+6\cdot3+46)=511\).
+
+\begin{theorem}[Coupling heavy and light triples]\label{thm:split}
+For every integer \(q\ge2\) there is a \(3\)-uniform multihypergraph
+with \(D=F=C_2=C_3=3q\), all nonzero multiplicities in
+\(\{1\}\cup[D/8,D]\), and
+\[
+ \chi'_\ell(H)\ge\chi'(H)\ge D+\frac{D}{247\,737\,603}-97.
+\]
+For \(D>8\) let \(\HH\) consist of the supports of multiplicity at
+least \(D/8\) with all their copies, and \(\HL\) of those of
+multiplicity one.
+\begin{enumerate}
+\item[\textup{(i)}] \(F(\HH)=\chi'(\HH)=D\), and at most four
+heavy supports contain any point.
+\item[\textup{(ii)}] \(\HL\) is simple and linear, \(F(\HL)=D\),
+and \(\chi'_\ell(\HL)\le D+O(D^{510/511})\).
+\item[\textup{(iii)}] For every fixed \(0<\gamma\le1\), the full
+system fails both \textup{(H1)} and \textup{(H2)} for all sufficiently
+large \(D\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Delete every variable support of multiplicity less than \(D/8\),
+leaving all light jobs in place. To bound the cost, fix one of the
+\(25\) occurrence positions in a word and one of the \(34\) nodes
+in its cycle. Let \(p\) be the fraction of coordinates selecting
+this node. For a uniform word the size of the underlying variable's
+set is binomial with \(q\) trials and parameter \(1/2\) or \(1/4\).
+Indeed \(A,B,A\triangle B\) have fair membership bits, and each
+cell, including the intersection used at the endpoints, has probability
+\(1/4\) independently at each position. A negative node takes the
+complement. Thus for either polarity
+\begin{equation}\label{eq:variance}
+ \E p\ge1/4,\qquad \Var(p)\le1/(4q),\qquad
+ \Pr[p<1/8]\le16/q,
+\end{equation}
+the last bound following by taking the second moment about the mean.
+This calculation counts occurrences even when some variables coincide.
+
+At a fixed node position the average number of jobs removed per word
+is at most \(16D/q=48\). Each removed job accounts for at most three
+designated incidences. Hence the total deficit on the original set
+\(\mathcal D\) of designated points satisfies
+\[
+ \sum_{x\in\mathcal D}(D-d_H(x))
+ \le3\cdot34\cdot25\cdot48M=122\,400M.
+\]
+For \(a=D+t\) colors we therefore have
+\[
+ \sum_c h_c=\sum_{x\in\mathcal D}(a-d_H(x))
+ \le(1265t+122\,400)M .
+\]
+Lemma~\ref{lem:mode} still gives \eqref{eq:count}. Consequently
+\[
+ q\le82\,579\,201t+16\cdot4080\cdot122\,400.
+\]
+The resulting loss in the lower bound on \(t\) is less than
+\(122\,400/1265<97\).
+
+Restricting the fractional coloring to the remaining jobs gives
+\(F\le D\), and a negative node of \(X_\varnothing\) still has
+multiplicity \(D\). This proves all the parameter equalities.
+For \(D>8\) the remaining variable supports form exactly \(\HH\).
+They inherit the ordinary \(D\)-coloring. There are at most four
+at an equation point by \eqref{eq:rows}, at most two at a link and
+at most one elsewhere. The light triples are linear by
+\eqref{eq:unique}. An endpoint with \(C(w)=[q]\) has light degree
+\(D\), so restricting the fractional coloring gives \(F(\HL)=D\).
+Now \(C_3(\HL)=1\), and \textup{(H1)} with \(\gamma=1\) applied to
+\(\HL\) gives the asserted list estimate~\cite{pw}.
+For each fixed \(0<\gamma<1\) the cutoff \(m\ge D^{1-\gamma}\)
+selects exactly \(\HH\) once \(D^\gamma\ge8\) and \(D>1\).
+
+It remains to check the full system. Since \(C_3=D\), \textup{(H1)}
+fails. Choose \(|A|=\lfloor q/2\rfloor\). The variable \(X_A\)
+has at least \(2^q\) ports from the second row of \eqref{eq:rows}
+alone, one for each \(B\). Both polarities have multiplicity at
+least \(D/3\), so every node of every cycle of this variable survives.
+If \(D^\gamma>3\), its three points span a triangle of \(G_\tau\).
+
+On the set of cycles of this variable, ignore the directions of the
+permutation arcs. A set of \(u\) cycles, at most half the total, has
+at least \(u/16\) outside neighbors since at most sixteen outgoing
+arcs can arrive at any one outside cycle. Choose one cycle link as a
+representative on each cycle. Consecutive cycle links are adjacent
+in \(G_\tau\), so within a cycle any two are at distance at most
+\(17\). Crossing a permutation link takes two more steps between
+suitable cycle links. Representatives of adjacent cycles are thus
+at distance at most \(17+2+17=36\).
+
+With \(j=\lfloor s^2/36\rfloor\), iteration from any representative
+\(x\) up to the first time half the cycles have been reached gives
+\[
+ |B(x,36j)|\ge\min\{2^{q-1},(17/16)^j\}>s^{12}
+\]
+for all sufficiently large \(D\). Indeed \(q=D/3\) and
+\(s^2/\log s\to\infty\) for each fixed \(\gamma>0\).
+As \(36j\le2\lceil s^2\rceil+6\), this proves \textup{(iii)}.
+\end{proof}
+
+Thus in either sufficient condition the restriction cannot simply
+be dropped without replacement, even for ordinary edge coloring.
+In particular, controlling the two parts separately at their own
+maximum degrees gives no uniform \(F+o(D)\) bound for their union.
+
+\section{An ordinary gap with only large multiplicities}\label{sec:pure}
+
+The \emph{support conflict graph} \(G_0\) has the supports as
+vertices, adjacent when they intersect. Write \(\Delta_0=\Delta(G_0)\).
+The conflict graph of the jobs is obtained by replacing each vertex \(v\) by
+a clique of its multiplicity \(m_v\) and joining adjacent cliques
+completely. Its fractional chromatic number is the minimum mass of a
+cover by independent sets of \(G_0\) with demands \(m_v\).
+Indeed, projection adds the coverages of the labels at \(v\).
+Conversely, remove excess coverage one vertex at a time and lift each
+independent set by choosing a uniform label at every selected vertex.
+This gives unit coverage of every job.
+
+\begin{theorem}\label{thm:pure}
+For every integer \(D\ge1\) there is a \(3\)-uniform multihypergraph
+with \(\Delta(H)=F=D\), all nonzero multiplicities at least \(D/8\)
+and at most four supports through any point, such that
+\[
+ \chi'_\ell(H)\ge\chi'(H)\ge D+\frac{\sqrt D}{8\,973\,930}-5.
+\]
+In particular \(\Delta_0\le9\).
+\end{theorem}
+
+Here we dispense with the Petersen copies. Instead we use more
+coordinates than colors. A fractional coloring can allocate \(1/16\)
+of a color to each coordinate. An integral coloring would have to
+approximate the resulting sums over all subsets by integer coordinate
+counts. The mean error of such an approximation is large enough to
+force many holes.
+
+\begin{proof}
+For \(D<16\) a single support of multiplicity \(D\) suffices. For
+\(D\ge16\) set \(q=16D\) and \(M=4^q\). Use only the equations
+\eqref{eq:rows} and their variable supports. There are \(15M\) ports
+and \((50\cdot15+5)M=755M\) designated points. For a node whose
+own polarity is true on a fraction \(p\) of the coordinates set
+\[
+ m(p)=\lfloor Dp\rfloor\,
+       \ind_{\{\lfloor Dp\rfloor\ge D/8\}}.
+\]
+With the ideal masses \(Dp\) each designated point has mass \(D\).
+Deletion implies \(p<1/8+1/D\le3/16\), so its probability at any
+fixed occurrence and node position is at most \(64/q\) by
+\eqref{eq:variance}, using deviation \(1/16\). A deletion loses
+at most \(3D/16\) and rounding down costs less than one. Thus
+\[
+ \E[Dp-m(p)]\le 1+12D/q\le2.
+\]
+The total deficit on designated points is at most
+\(3\cdot34\cdot15\cdot2M=3060M\).
+
+Choose a uniform coordinate and its prescribed nodes. For \(p>0\)
+retain each selected node with probability \(m(p)/(Dp)\), choosing
+a uniform job if retained. The result is a matching, and each extant
+job has probability \(p\cdot m(p)/(Dp)\cdot1/m(p)=1/D\).
+Negative nodes of \(X_\varnothing\) have multiplicity \(D\).
+This proves the degree and fractional equalities. The largest row
+has four ports, giving at most four supports through a point and
+at most \(3(4-1)=9\) neighbors per support.
+
+Consider a coloring with \(D+t\) colors. For each color with
+\(\delta<1/24\) take \(g\) from Lemma~\ref{lem:test}, and for every
+other color set \(g=0\). Examine only the port of \(\neg X_A\) in
+the second row of \eqref{eq:rows}. For a color with \(h\) holes the
+number of words at which this bit differs from \(1-g(A)\) is at most
+\[
+ 33h+24\delta M\le849h.
+\]
+Indeed the port contributes at most \(33h\) decoding errors. For
+small \(\delta\) the first estimate in \eqref{eq:stable} costs at
+most \(\delta M\) since \(A\) is uniform, and otherwise
+\(24\delta M\ge M\).
+
+Let \(n_i\) count the colors decoded as coordinate \(i\), and \(n_0\)
+those decoded as zero. Their predicted sum at this port is
+\[
+ Y(A)=n_0+\sum_{i=1}^q n_i\ind_{\{i\notin A\}} .
+\]
+The sum of the actual bits over the colors is exactly the port
+multiplicity, since all its jobs have different colors.
+The total number of holes is at most \((755t+3060)M\).
+Average the sum of the absolute bit errors over the words and allow
+also the mean loss of at most two at this particular node. We obtain
+\begin{equation}\label{eq:upperdev}
+ \E_A\bigl|Y(A)-D(1-|A|/q)\bigr|
+ \le849(755t+3060)+2 .
+\end{equation}
+
+For a uniform \(A\), put \(\epsilon_i=1-2\ind_{\{i\in A\}}\).
+These are independent fair signs. The difference in
+\eqref{eq:upperdev} is a constant plus \(Z/2\), where
+\(Z=\sum_i(n_i-D/q)\epsilon_i\). Its mean absolute value is at least
+\(\E|Z|/2\), since \(Z\) and \(-Z\) have the same law and
+\(|c+x|+|c-x|\ge2|x|\). By \(n_i^2\ge n_i\),
+\[
+ V=\E Z^2=\sum_{i=1}^q(n_i-D/q)^2
+ \ge(1-2D/q)\sum_{i=1}^q n_i+D^2/q\ge D/16 .
+\]
+For any real coefficients \(a_i\) and \(Z=\sum_i a_i\epsilon_i\)
+only even powers of each sign contribute, giving
+\[
+ \E Z^4=\sum_i a_i^4+6\sum_{i<j}a_i^2a_j^2
+       =3V^2-2\sum_i a_i^4\le3V^2.
+\]
+H\"older's inequality applied to \(|Z|^{2/3}|Z|^{4/3}\) yields
+\(V^3\le(\E|Z|)^2\E Z^4\). Thus
+\begin{equation}\label{eq:moment}
+ \tfrac12\E|Z|\ge\sqrt{V/12}\ge\sqrt{D/192}\ge\sqrt D/14.
+\end{equation}
+Combine \eqref{eq:upperdev} and \eqref{eq:moment}, using
+\(849\cdot3060+2\le5\cdot849\cdot755\) and
+\(14\cdot849\cdot755=8\,973\,930\).
+\end{proof}
+
+This rules out a uniform additive estimate \(F+O(\Delta_0)\) even
+for ordinary coloring. Every surviving multiplicity is at least
+\(D^{1-\gamma}\) once \(D^\gamma\ge8\). For \(|A|=q/2\) both signs
+have multiplicity \(\lfloor D/2\rfloor\), so the same ball argument
+as in Section~\ref{sec:split} applies for large \(D\).
+Whether \(F+o(D)\) holds uniformly when every multiplicity is at
+least a fixed positive fraction of \(D\) remains open here.
+
+\section{Multiple lists on cubic bipartite expanders}\label{sec:cubic}
+
+For a graph \(G\), let \(G[K_b]\) replace each vertex by a clique
+of size \(b\), called a block, with complete joins along edges.
+Write \(\chi_\ell^{(b)}(G)\) for the least \(a\) such that from
+arbitrary lists of size \(a\) one can select \(b\) distinct colors
+at each vertex, with disjoint selections at adjacent vertices.
+Giving every member of a block the same list realizes this problem
+on \(G[K_b]\). For fixed \(G\), Alon, Tuza and Voigt~\cite{atv}
+identified the minimum of \(\chi_\ell^{(b)}(G)/b\) over positive
+integers \(b\) with \(\chi_f(G)\). Here the graph grows with \(b\).
+
+\begin{theorem}\label{thm:cubic}
+For every integer \(b\ge1\) there is a simple cubic bipartite graph
+\(G\) with \(35\binom{2b}{b}\) vertices per shore. Every set \(B\)
+of at most half of either shore has
+\(|N(B)|\ge(1+1/3780)|B|\), and
+\[
+ \chi_f(G[K_b])=\chi(G[K_b])=2b,\qquad
+ \chi_\ell(G[K_b])\ge\chi_\ell^{(b)}(G)
+                  \ge2b+\frac{\sqrt b}{66\,010}.
+\]
+For all sufficiently large \(b\), lists pairwise distinct within
+each block can also force an excess of \(\Omega(\sqrt b)\).
+The blow-up is the job conflict graph of a \(3\)-uniform
+multihypergraph with \(D=2b\) and all multiplicities \(b\).
+\end{theorem}
+
+If two adjacent vertices share a list of size \(2b\), their selections
+must be complementary. On a connected bipartite graph carrying that
+list this forces one common split between the shores. Extra colors
+allow the split to vary. We use two connected graphs to control the
+total variation from two reference splits, and compare them on all
+half-subsets of one palette. A large error on just one subset could
+be absorbed locally. The mean error over all subsets will force the
+lower bound.
+
+\subsection{The graph and its expansion}
+
+Take disjoint palettes \(U,V\) of size \(2b\) each, and fix
+\(T\subseteq V\) of size \(b\). Index \(n=\binom{2b}{b}\) cells by
+the \(b\)-subsets \(S\) of \(U\), numbering them by \(j\in[n]\).
+Use two networks, one for each palette, each consisting of one
+\(34\)-cycle per cell as in Section~\ref{sec:ports}. Now the nodes
+themselves are graph vertices, with positive nodes on the left and
+negative nodes on the right. In each network put in the edges
+\[
+ P_{j,s}N_{\pi_s(j),\sigma(s)}
+ \quad(1\le s\le16),\qquad
+ \sigma(s)=
+ \begin{cases} s+8 & (s\le8),\\ s-8 & (s>8),\end{cases}
+\]
+using Lemma~\ref{lem:escape}. Even when \(\pi_s(j)=j\) the new edge
+differs from the cycle edges since \(\sigma(s)\) is neither \(s\)
+nor \(s-1\). These edges use each nonzero index once on each side.
+
+In each cell add two adjacent test vertices, one on each shore.
+Join the left test vertex to both \(N_{j,0}\)'s and the right one
+to both \(P_{j,0}\)'s. This gives a simple cubic bipartite graph,
+with \(2\cdot17+1=35\) vertices per shore per cell.
+
+For a set \(Q\) of at most \(35n\) vertices let \(a\) and \(p\) be
+the numbers of full and partially occupied cells, and let \(e\) be
+its edge boundary size. The cycles and the five test edges connect
+each cell internally, so \(e\ge p\). Also \(a\le n/2\).
+The first network sends at least \(a\) arcs out of the full cells.
+At most \(16p\) go to partial cells, and every other such arc crosses
+the boundary. Hence \(a\le e+16p\), and
+\[
+ |Q|\le70(a+p)\le1260e.
+\]
+For a set \(B\) of at most half of either shore, both \(B\cup N(B)\)
+and its complement have at least \(|B|\) vertices, the latter
+already on the shore of \(B\). Apply the bound to the smaller side
+of this cut. All \(3|B|\) edges from \(B\) are internal, so its
+boundary size is \(3(|N(B)|-|B|)\). This proves the stated expansion.
+
+Two disjoint sets of \(b\) colors, one per shore, give an ordinary
+coloring of the blow-up. The blocks at the ends of any edge form
+a clique of size \(2b\), proving the fractional lower bound.
+Taking the edges of \(G\) as ground points and the three edges at
+each vertex as a support gives the claimed realization. Simplicity
+makes the supports distinct, and each ground point lies in two
+supports, each of multiplicity \(b\).
+
+\subsection{The reference splits}
+
+Give the two networks lists \(U\) and \(V\), respectively, and
+both test vertices of cell \(S\) the list \(S\cup T\). Add the same
+set of \(r\ge0\) fresh colors to every list. Suppose a \(b\)-fold
+selection exists. In one network, for each color of its enlarged
+palette the selected nodes form an independent set. Regard the
+internal edges as links. Exactly \(r\) colors miss each link since
+its two ends use disjoint \(b\)-sets.
+
+For each color decode one bit by majority as in Lemma~\ref{lem:ports}.
+That proof uses only the polarities at the ends of a permutation edge,
+so the change of index by \(\sigma\) has no effect. Read both
+index-zero nodes per cycle, predicting the decoded bit at the positive
+one and its complement at the negative one. This doubles the error
+bound to \(66h\) for a color missing \(h\) internal links. Summing
+over the enlarged palette gives at most
+\(66\cdot50nr=3300nr\) errors per network.
+
+For \(W\subseteq U\) let \(x(W)\) be the number of colors of \(W\)
+decoded positive in the first network. Define \(y\) on \(V\)
+similarly. Write \(e_S\) for the total errors in cell \(S\) across
+both networks. The left test vertex sees both negative nodes, so
+at most \(x(S)+y(T)+r+e_S\) colors are available there. At the
+right test vertex the positive neighbors leave at most
+\(2b-x(S)-y(T)+r+e_S\) available. Each bound must be at least \(b\).
+Thus for uniform \(S\)
+\begin{equation}\label{eq:split}
+ \E_S|x(S)+y(T)-b|\le r+\E_S e_S\le6601r .
+\end{equation}
+At each positive index-zero node of the first network between
+\(b-r\) and \(b\) selected colors belong to \(U\). Comparing to the
+prediction and averaging over the cells gives
+\(|x(U)-b|\le3301r\). If \(r>b/6602\) we already have
+\(r\ge\sqrt b/66\,010\). Otherwise \(m=x(U)\) lies in
+\([b/2,3b/2]\).
+
+\subsection{The mean discrepancy}
+
+Pair the elements of \(U\) uniformly at random, then independently
+choose one member of each pair by a fair sign. By symmetry the
+chosen set \(S\) is uniform. Let \(W\) count pairs with exactly
+one decoded positive member. Conditional on the pairing,
+\(x(S)-m/2\) has the law of half a sum of \(W\) independent fair
+signs. Adding a constant cannot lower its mean absolute value.
+By the fourth-moment argument of Section~\ref{sec:pure}, and since
+\(W\le b\),
+\begin{align*}
+ \E|x(S)+y(T)-b|
+ &\ge\frac{\E\sqrt W}{2\sqrt3}
+ \ge\frac{\E W}{2\sqrt{3b}}\\
+ &=\frac{m(2b-m)}{(2b-1)2\sqrt{3b}}
+ \ge\frac{3\sqrt b}{16\sqrt3}>\frac{\sqrt b}{10}.
+\end{align*}
+Indeed each of the \(m\) positive elements has a negative partner
+with probability \((2b-m)/(2b-1)\), and
+\(m(2b-m)\ge3b^2/4\). By \eqref{eq:split} a selection requires
+\(r\ge\sqrt b/66\,010\). Thus every nonnegative integer \(r\)
+below this threshold gives a failing assignment of size \(2b+r\).
+Lists smaller than \(2b\) already fail on a single edge with identical
+lists.
+
+Finally put \(s=\lfloor\sqrt b/200\,000\rfloor\).
+Start with the impossible assignment for \(r=2s\), since
+\(2s<\sqrt b/66\,010\). In each block keep a different \(s\)-subset
+of the \(2s\) fresh colors for each of the \(b\) copies, retaining
+the original \(2b\) entries. This is possible for large \(b\) since
+\(\binom{2s}{s}\ge2^s\ge b\) eventually. A coloring from these shorter
+lists would also color the original assignment. This proves
+Theorem~\ref{thm:cubic}.
+
+\section{A size-sensitive upper bound}\label{sec:sampling}
+
+We use the weighted blow-up description of Section~\ref{sec:pure}.
+An independent set sampled once for a color determines all blocks
+in which that color is eligible.
+
+\begin{proposition}\label{prop:sample}
+Let the block sizes satisfy \(m_v\ge m_*>0\) and let \(F\) be the
+fractional chromatic number of the blow-up. For \(0<\eta\le1\),
+trim each list to \(k=\lceil(1+\eta)F\rceil\) entries. If \(J\)
+is the number of distinct pairs consisting of a support vertex and
+a trimmed list occurring in its block, a list coloring exists whenever
+\begin{equation}\label{eq:sample}
+ J\exp(-\eta^2m_*/4)<1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Independently for each color name draw an independent set from an
+exact fractional demand cover divided by \(F\). For a fixed pair
+\((v,L)\) the number \(X\) of eligible colors of \(L\) is binomial
+with mean \(\mu=km_v/F\ge(1+\eta)m_v\). For
+\(t=(\mu-m_v)/\mu\), Markov's inequality applied to \(e^{-tX}\),
+then \(1+x\le e^x\) and \(e^{-t}\le1-t+t^2/2\), give
+\[
+ \Pr[X<m_v]\le\exp\bigl(tm_v+\mu(e^{-t}-1)\bigr)
+ \le\exp\left(-\frac{(\mu-m_v)^2}{2\mu}\right)
+ \le\exp(-\eta^2m_*/4).
+\]
+The last inequality uses \((\mu-m_v)^2/\mu\ge\eta^2m_v/(1+\eta)\).
+By \eqref{eq:sample} the union bound allows every pair to succeed.
+Greedy distinct choices within each block now suffice since every
+copy has at least \(m_v\) eligible colors. Adjacent blocks have no
+common eligible color.
+\end{proof}
+
+For a bipartite support graph with an edge and uniform demand \(b\),
+choose a random shore for each color. Now it suffices to count
+distinct \emph{shore} and list pairs. If their number \(J\) satisfies
+\(\log J=o(b)\), then \(\eta=3\sqrt{(1+\log J)/b}\) tends to zero
+and satisfies \eqref{eq:sample}. Both list models thus have cost
+\(2b+o(b)\), regardless of the number of repetitions.
+
+The size dependence is essential to this sampling argument. For
+\(N\) disjoint support edges of equal demand \(b\), choose one end
+on each edge independently and uniformly for each color, using one
+common list of size \(k\). The probability that some designated end,
+one per edge, is never chosen is \(1-(1-2^{-k})^N\). This tends to
+one at fixed \(k\), although a deterministic split of \(2b\) colors
+suffices. Conversely, in a connected bipartite graph of uniform
+demand, every edge is tight in an exact cover of mass \(2b\).
+A sample then selects exactly one end of every edge almost surely,
+hence a whole shore. Failure events at distant vertices with the
+same list on that shore coincide.
+
+For triples \(F\le3D\) by greedy coloring, as a job meets at most
+\(3(D-1)\) others. Suppose \(m_*\ge D^{1-\gamma}\) and
+\(\log J\le D^\beta\), with \(0<\gamma<1\) and
+\(0\le\beta<1-\gamma\). For large \(D\) take
+\(\eta=3D^{-(1-\gamma-\beta)/2}\). Then
+\(\eta^2m_*/4\ge9D^\beta/4\), giving excess at most
+\[
+ 9D^{(1+\gamma+\beta)/2}+1 .
+\]
+Neither this estimate nor Theorem~\ref{thm:cubic} decides whether
+\(2b+o(b)\) holds uniformly over cubic bipartite supports with
+unrestricted lists.
+
+\section{Computational verification of finite instances}\label{sec:certs}
+
+The proofs for arbitrary \(q,D,b\) are analytic. The accompanying
+program uses exact integer and rational arithmetic to check finite
+instances of the constructions and the numerical inequalities.
+We describe the scope of these checks.
+
+\paragraph{The full instance at \(q=2\).}
+The program constructs \(9\,572\) distinct supports with \(40\,920\)
+labeled jobs and \(20\,240\) designated points. It checks their
+degrees and the twelve matchings of weight \(1/2\), including both
+occurrences of each label. The degree witness and this cover certify
+\(F=6\). It decodes \(38\) matchings, comprising the twelve original
+matchings, their variants after deletion of one variable job or one
+light job, and two greedy matchings mixing modes. It enumerates the
+Petersen perfect matchings and all triples of them, checks the
+complementary cycles and verifies the placement and intersection
+identities \eqref{eq:shifts}--\eqref{eq:unique} for \(1\le q\le5\).
+
+\paragraph{Boolean tests and links.}
+The checks include the truth table of \eqref{eq:rows}, all Boolean
+functions on subsets for \(q=1,2,3\), and the nine conditional
+outcomes of the exclusive-or operation in Lemma~\ref{lem:test},
+including all translations. A recurrence counts independent sets
+of the \(34\)-cycle. It records the first and last bits, the hole
+count and alternation on a path. Appending \(y\) after \(x\) requires
+\(x+y\le1\) and adds \(1-x-y\) holes. Closing the path by the same
+rule leaves exactly the two alternating states without holes.
+
+In the finite instances the permutations are cyclic shifts.
+Convolution of the shift counts gives the numbers of length-\(L\)
+walks from zero to each residue. If the smallest count is \(a\),
+translation gives at least \(u(n-u)a\) walks from a set of size
+\(u\) to its complement. Each outgoing arc, with its label fixed,
+occurs at most \(L16^{L-1}\) times among all walks, counting
+positions, since both degrees are sixteen. Every crossing walk
+uses such an arc, so \(na\ge2L16^{L-1}\) certifies the escape bound
+for \(u\le n/2\). Lemma~\ref{lem:escape} supplies the existence
+argument for general \(n\).
+
+\paragraph{List examples and arithmetic.}
+For \(b=1,2,3\) the program constructs the cubic networks, checks
+connectivity and the two-shore fractional cover, and tests every
+possible first reference split and second intersection count without
+padding. On the Heawood graph it enumerates small sets on both
+shores and checks three connected regions with contacts from the left
+of each to the right of every other. Assign to the regions the three
+pairwise unions of three disjoint \(b\)-sets. At list size \(2b\)
+each region forces complementary shore selections. Contacts in both
+directions force the same split of a shared \(b\)-set in the two
+regions containing it. The three left counts must sum in pairs to
+\(b\), impossible for odd \(b\). The checks enumerate the splits for
+\(b=1,2,3\) and verify colorings with one extra color and with
+variations among the lists of individual copies.
+
+On the Fano plane with \(b\) copies of each line, all \(7b\) jobs
+intersect pairwise. The program checks the corresponding lower bound
+and colorings from lists of size \(7b\) with just one common color
+for \(b=1,2,5,9\). It also tests two disjoint supports of multiplicity
+eight through \(u\) and \(v\), respectively, with eight single triples
+\(\{u,v,x_j\}\) on distinct private points \(x_j\). Using the same
+half of a common \(16\)-color palette on both repeated supports leaves
+eight choices for each single triple. Opposite halves leave none.
+
+Further checks cover the constants, power and cutoff identities,
+selected binomial losses, fourth moments and hypergeometric
+deviations. Each of \(55\) named semantic negative controls requires
+a specified erroneous input to be rejected for the indicated reason.
+These checks neither enumerate all colorings of the full instance
+nor establish the general estimates by computation.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{atv}
+N.~Alon, Z.~Tuza and M.~Voigt,
+\href{https://doi.org/10.1016/S0012-365X(96)00159-8}{\emph{Choosability
+and fractional chromatic numbers}},
+Discrete Math. \textbf{165/166} (1997), 31--38.
+
+\bibitem{blr}
+M.~Blum, M.~Luby and R.~Rubinfeld,
+\href{https://doi.org/10.1016/0022-0000(93)90044-W}{\emph{Self-testing/correcting
+with applications to numerical problems}},
+J. Comput. System Sci. \textbf{47} (1993), no.~3, 549--595.
+
+\bibitem{k94}
+J.~Kahn, \emph{Recent results on some not-so-recent hypergraph
+matching and covering problems}, in \emph{Extremal Problems for
+Finite Sets} (Visegr\'ad, 1991), Bolyai Soc. Math. Stud. \textbf{3},
+J\'anos Bolyai Math. Soc., Budapest, 1994, 305--353.
+
+\bibitem{k96a}
+J.~Kahn,
+\href{https://doi.org/10.1006/jcta.1996.0001}{\emph{Asymptotically
+good list-colorings}},
+J. Combin. Theory Ser. A \textbf{73} (1996), no.~1, 1--59.
+
+\bibitem{k96b}
+J.~Kahn,
+\href{https://doi.org/10.1006/jctb.1996.0067}{\emph{Asymptotics
+of the chromatic index for multigraphs}},
+J. Combin. Theory Ser. B \textbf{68} (1996), no.~2, 233--254.
+
+\bibitem{k96lp}
+J.~Kahn, \emph{A linear programming perspective on the
+Frankl--R\"odl--Pippenger theorem},
+Random Structures Algorithms \textbf{8} (1996), no.~2, 149--157.
+
+\bibitem{k00}
+J.~Kahn,
+\href{https://sites.math.rutgers.edu/~jkahn/LMULTI.pdf}{\emph{Asymptotics
+of the list-chromatic index for multigraphs}},
+Random Structures Algorithms \textbf{17} (2000), no.~2, 117--156.
+
+\bibitem{survey}
+D.~Y. Kang, T.~Kelly, D.~K\"uhn, A.~Methuku and D.~Osthus,
+\href{https://doi.org/10.4171/8ECM/11}{\emph{Graph and hypergraph
+colouring via nibble methods: a survey}},
+in \emph{European Congress of Mathematics}, EMS Press, Berlin, 2023,
+771--823. \href{https://arxiv.org/abs/2106.13733}{arXiv:2106.13733}.
+
+\bibitem{mr}
+M.~Molloy and B.~Reed, \emph{Near-optimal list colorings},
+Random Structures Algorithms \textbf{17} (2000), nos.~3--4, 376--402.
+
+\bibitem{pw}
+Q.~Peng and P.~Wu, \emph{Power-saving list edge coloring of simple
+3-uniform and bounded-triple-codegree hypergraphs above the fractional
+chromatic index}, Zenodo preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25127214}{doi:10.5281/zenodo.25127214}.
+
+\bibitem{ps}
+N.~Pippenger and J.~Spencer,
+\href{https://doi.org/10.1016/0097-3165(89)90074-5}{\emph{Asymptotic
+behavior of the chromatic index for hypergraphs}},
+J. Combin. Theory Ser. A \textbf{51} (1989), no.~1, 24--42.
+
+\end{thebibliography}
+\end{document}
