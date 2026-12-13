@@ -4,6 +4,7 @@
 *.fdb_latexmk
 *.fls
 *.log
+!lean/build_r20.log
 *.out
 *.synctex.gz
 *.toc

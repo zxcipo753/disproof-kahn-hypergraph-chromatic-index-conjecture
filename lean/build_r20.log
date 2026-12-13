@@ -1,0 +1,26 @@
+============================================================
+[2026-12-13T08:53:00Z] JOB K1 (RUN 20): KahnDisproof (isolated cores 5-7)
+============================================================
+✔ [9061/9064] Built KahnDisproof.Main (5.4s)
+ℹ [9062/9064] Built KahnDisproof.Audit (4.8s)
+info: KahnDisproof/Audit.lean:190:0: 'KahnDisproof.kahn_disproof_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KahnDisproof/Audit.lean:191:0: 'KahnDisproof.kahn_disproof_all_uniformities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KahnDisproof/Audit.lean:192:0: 'KahnDisproof.kahn_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KahnDisproof/Audit.lean:193:0: 'KahnDisproof.kahn_heavy_light_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KahnDisproof/Audit.lean:194:0: 'KahnDisproof.Audit.spec_gate_kahn_disproof_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KahnDisproof/Audit.lean:195:0: 'KahnDisproof.Audit.spec_gate_kahn_disproof_all_uniformities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KahnDisproof/Audit.lean:196:0: 'KahnDisproof.Audit.spec_gate_kahn_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KahnDisproof/Audit.lean:197:0: 'KahnDisproof.Audit.spec_gate_kahn_heavy_light_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: KahnDisproof/Audit.lean:198:0: 'KahnDisproof.Audit.verified_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9063/9064] Built KahnDisproof (3.6s)
+Build completed successfully (9064 jobs).
+[2026-12-13T08:53:22Z] lake --wfail build KahnDisproof exited with 0
+[2026-12-13T08:53:22Z] Running check_lean.py --fresh --threads 3...
+Source audit passed for 17 files, 3536 lines.
+Build and theorem axiom checks passed for 9 audit targets.
+Checked proof export d1ea3e3281e9b60b9ded2aa991fb66a4d91419498a580dae1b875da3aef85b6f (13529 decls).
+Replaying leanchecker --from-export ...
+  PASS (13.04s)
+Replaying leanchecker-paranoid --from-export ...
+  PASS (16.36s)
+Replaying lake env leanchecker --fresh KahnDisproof.Audit ...
