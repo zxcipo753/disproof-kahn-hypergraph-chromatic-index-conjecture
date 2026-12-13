@@ -145,6 +145,7 @@ def check_perfects(P, perf):
          "perfect marginals")
     need(all(any(set(a) & set(b) for a, b in combinations(rows, 2))
              for rows in combinations(perf, 3)), "three-edge obstruction")
+    need(all(set(a) & set(b) for a, b in combinations(perf, 2)), "disjoint perfects")
     for row in perf:
         adj = [set() for i in range(10)]
         for i, (x, y) in enumerate(P):
@@ -325,18 +326,25 @@ def check_decoder(P, pm, lam):
         matching(edges, chosen)
         hit = {v for j in chosen for v in edges[j] if v < count}
         h = count - len(hit)
-        bad_ports = 0
+        bad_ports = cycle_misses = 0
         decoded = {}
         first = 0
         for z, occ in ports.items():
-            votes = sum(first + 34 * j in chosen for j in range(len(occ)))
-            bit = int(2 * votes > len(occ))
+            sound = []
+            for j in range(len(occ)):
+                start = first + 34 * j
+                misses = 34 - 2 * sum(start + k in chosen for k in range(34))
+                need(misses >= 0 and misses % 2 == 0, "cycle miss count")
+                cycle_misses += misses
+                if misses == 0:
+                    sound.append(start in chosen)
+            bit = int(2 * sum(sound) > len(sound))
             decoded[z] = bit
             for j, (_, sign) in enumerate(occ):
                 node = first + 34 * j + 1 - sign
                 bad_ports += int((node in chosen) != (bit == sign))
             first += 34 * len(occ)
-        need(bad_ports <= 33 * h, "decoded port bound")
+        need(bad_ports <= 9 * cycle_misses <= 9 * h, "decoded port bound")
         failed = 0
         for a, b in product(range(4), repeat=2):
             w = word(q, parts(q, a, b))
@@ -345,7 +353,7 @@ def check_decoder(P, pm, lam):
                     u + x + 1 - decoded[0, b], x + y + 1 - decoded[0, a ^ b],
                     u + 1 - decoded[0, a & b])
             failed += int(sums != (1,) * 5)
-        need(failed <= 34 * h, "decoded equation bound")
+        need(failed <= 9 * h, "decoded equation bound")
         index = 0
         if 24 * failed < 4 ** q:
             f = tuple(decoded[0, a] for a in range(4))
@@ -354,7 +362,7 @@ def check_decoder(P, pm, lam):
                 need(f in choices, "decoded exact mode")
                 index = choices.index(f)
         wrong = sum(j in chosen and i != index for j, (i, k) in light.items())
-        need(wrong <= 4080 * h, "decoded light bound")
+        need(wrong <= 410 * h, "decoded light bound")
         return h, wrong
 
     trials = 0
@@ -404,6 +412,8 @@ def linearity_tests():
             s = walsh.index(max(walsh))
             g = [pc(a & s) % 2 for a in range(n)]
             need(n * sum(a != b for a, b in zip(f, g)) <= failed, "parity distance")
+            need(sum(f[a & b] != g[a] * g[b] for a, b in pairs) <= 3 * failed,
+                 "product estimate")
             if 24 * failed < n * n:
                 need(pc(s) <= 1, "projection test")
                 need(sum(f[a & b] != g[a & b] for a, b in pairs) <= 3 * failed,
@@ -607,34 +617,36 @@ def alignment():
     return E, m, F
 
 
-def constants(d=16, per_word=25, sites=1265, discrepancy=33,
-              failure=34, cutoff=Q(1, 24), off=4080, dropped=122400,
-              denom=247737603, trim_penalty=97, pure_def=3060,
-              pure_error=849, pure_root=14, pure_denom=8973930,
-              pure_offset=5, boundary=1260, shore=3780, average=6601,
-              list_denom=66010, step=36, scale=511):
+def constants(d=16, per_word=25, sites=1265, discrepancy=9,
+              failure=9, cutoff=Q(1, 24), off=410, dropped=15300,
+              denom=3111903, trim_penalty=13, pure_def=3060,
+              pure_error=216, pure_root=14, pure_denom=2283120,
+              pure_offset=5, boundary=1260, shore=3780, average=1801,
+              list_denom=36020, step=36, scale=511):
     need(2 * 9 * d < 2 ** (d - 2), "permutation union")
     need(d == 16 and 2 * (d + 1) == 34, "cycle width")
-    need(discrepancy >= 2 * d + 1, "bad cycle charge")
-    need(failure >= discrepancy + 1, "equation charge")
+    need(2 * discrepancy >= d + 1, "bad cycle charge")
+    need(failure >= max(discrepancy, 1), "equation charge")
     need(0 < cutoff and 3 * cutoff <= Q(9, 16) * Q(2, 9), "linearity cutoff")
     links = 2 * (d + 1) + d
     test_ports = 4 + 3 + 3 + 3 + 2
     need(per_word == test_ports + 10, "endpoint port count")
     need(sites == links * per_word + 5 + 10, "site count")
     good = 10 * 3 * failure + discrepancy
-    bad = Q(5 * failure * cutoff.denominator, cutoff.numerator)
-    need(good == 1053 and bad == 4080, "mode constants")
+    bad = (Q(10, 4) * failure / cutoff + 30 * failure + discrepancy) / 2
+    need(good == 279 and bad == Q(819, 2), "mode constants")
     need(off >= max(good, bad), "off-mode charge")
-    need(1 + 16 * off * sites == 82579201, "mode total")
-    need(denom >= 3 * (1 + 16 * off * sites), "linear gap denominator")
-    need(denom < 250000000, "integer list margin")
-    need(dropped >= 3 * 34 * per_word * 16 * 3, "discarded incidence")
-    need(trim_penalty * (1 + 16 * off * sites) >= 16 * off * dropped, "trim offset")
+    coef = 1 + 2 * off * sites
+    need(coef == 1037301, "mode total")
+    need(denom >= 3 * coef, "linear gap denominator")
+    need(denom < 4000000, "integer list margin")
+    need(dropped >= 3 * 34 * per_word * 6, "discarded incidence")
+    need(trim_penalty * coef >= 2 * off * dropped, "trim offset")
+    need(5 * 73 * coef <= 400000000, "prescribed codegrees")
     pure_sites = test_ports * links + 5
     need(pure_sites == 755, "pure site count")
     need(pure_def >= 3 * 34 * test_ports * 2, "pure deficit")
-    need(pure_error >= discrepancy + Q(failure * cutoff.denominator, cutoff.numerator), "biased port charge")
+    need(pure_error >= max(discrepancy + failure, failure / cutoff), "biased port charge")
     need(pure_root >= 0 and pure_root ** 2 >= 4 * 3 * 16, "moment constant")
     need(pure_denom >= pure_root * pure_error * pure_sites, "pure slope")
     need(pure_offset * pure_error * pure_sites >= pure_error * pure_def + 2,
@@ -643,10 +655,10 @@ def constants(d=16, per_word=25, sites=1265, discrepancy=33,
     need(shore >= 3 * boundary, "shore factor")
     one = 2 * discrepancy * links
     need(average >= 2 * one + 1, "palette charge")
-    need(2 * (one + 1) == 6602, "half palette range")
+    need(2 * (one + 1) == 1802, "half palette range")
     need(3 ** 2 * 10 ** 2 > 16 ** 2 * 3, "pairing constant")
-    need(list_denom >= max(6602, 10 * average), "expander list slope")
-    need(2 * list_denom < 200000, "per-copy padding")
+    need(list_denom >= max(1802, 20 * average), "expander list slope")
+    need(list_denom < 40000, "per-copy padding")
     need(step >= 2 * 17 + 2, "ball traversal")
     need(scale == (3 // 2 + 6) * (3 ** 2 + 6 * 3 + 46), "H1 exponent")
     need(Q(scale - 1, scale) == Q(510, 511), "light exponent")
@@ -689,7 +701,7 @@ def moment_and_size_checks():
                 if q == 16 * D:
                     need(lost <= 2 * mass * q, "pure loss")
                 else:
-                    need(q * low <= 16 * mass and lost <= 48 * mass, "mixed loss")
+                    need(q * low <= 16 * mass and lost <= 6 * mass, "mixed loss")
                 cases += 1
     for n in range(1, 7):
         for coeff in combinations(range(-4, 6), n):
@@ -798,22 +810,22 @@ def controls(P, pm, lam, G, groups, fano_cert, aligned):
         ("too few random images", "permutation union", {"d": 4}),
         ("endpoint omitted", "endpoint port count", {"per_word": 24}),
         ("hole budget undercount", "site count", {"sites": 1264}),
-        ("discarding bad cycles for free", "bad cycle charge", {"discrepancy": 32}),
-        ("missed exact-one equation", "equation charge", {"failure": 33}),
+        ("discarding bad cycles for free", "bad cycle charge", {"discrepancy": 8}),
+        ("missed exact-one equation", "equation charge", {"failure": 8}),
         ("parity threshold weakened", "linearity cutoff", {"cutoff": Q(1, 23)}),
-        ("bad colors undercharged", "off-mode charge", {"off": 4079}),
-        ("overstated linear gap", "linear gap denominator", {"denom": 247737602}),
-        ("trimming loss omitted", "discarded incidence", {"dropped": 122399}),
-        ("unpaid trim offset", "trim offset", {"trim_penalty": 96}),
+        ("bad colors undercharged", "off-mode charge", {"off": 409}),
+        ("overstated linear gap", "linear gap denominator", {"denom": 3111902}),
+        ("trimming loss omitted", "discarded incidence", {"dropped": 15299}),
+        ("unpaid trim offset", "trim offset", {"trim_penalty": 12}),
         ("floor deficit omitted", "pure deficit", {"pure_def": 3059}),
-        ("ignored exceptional port", "biased port charge", {"pure_error": 848}),
+        ("ignored exceptional port", "biased port charge", {"pure_error": 215}),
         ("invalid moment factor", "moment constant", {"pure_root": 13}),
-        ("overstated pure growth", "pure slope", {"pure_denom": 8973929}),
+        ("overstated pure growth", "pure slope", {"pure_denom": 2283119}),
         ("pure offset rounded down", "pure intercept", {"pure_offset": 4}),
         ("partial cells free", "partial cell boundary", {"boundary": 1259}),
         ("shore conversion missing", "shore factor", {"shore": 3779}),
-        ("palette padding ignored", "palette charge", {"average": 6600}),
-        ("inflated list slope", "expander list slope", {"list_denom": 66009}),
+        ("palette padding ignored", "palette charge", {"average": 1800}),
+        ("inflated list slope", "expander list slope", {"list_denom": 36019}),
         ("shortened cycle path estimate", "ball traversal", {"step": 35}),
         ("wrong staged exponent", "H1 exponent", {"scale": 510}),
     ]
@@ -828,6 +840,7 @@ def main():
     pm = perfects(P)
     check_perfects(P, pm)
     lam = role_colors(P)
+    need(lam == [0, 1, 0, 1, 2, 1, 0, 2, 2, 1], "three parts")
     q, supports, jobs, sites, rows = half_law(2, P, pm, lam)
     print("joint instance q=%d supports=%d jobs=%d designated=%d half-rows=%d F=6" %
           (q, supports, jobs, sites, rows))

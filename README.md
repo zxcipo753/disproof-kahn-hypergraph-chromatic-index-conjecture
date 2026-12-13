@@ -2,7 +2,7 @@
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) · December 13, 2026
 
-[Release v1.2.0](https://github.com/zxcipo753/disproof-kahn-hypergraph-chromatic-index-conjecture/releases/tag/v1.2.0) · [Zenodo concept DOI 10.5281/zenodo.25130548](https://doi.org/10.5281/zenodo.25130548) · [Manuscript source](main.tex) · [Citation](CITATION.cff)
+[Release v1.2.1](https://github.com/zxcipo753/disproof-kahn-hypergraph-chromatic-index-conjecture/releases/tag/v1.2.1) · [Zenodo concept DOI 10.5281/zenodo.25130548](https://doi.org/10.5281/zenodo.25130548) · [Manuscript source](main.tex) · [Citation](CITATION.cff)
 
 > **100% End-to-End Quadruple-Kernel Lean 4 + Rust `nanoda_bin` Verified (`4/4` PASS):** Complete end-to-end formalization of **Theorem 1**, **Corollary 1**, the **asymptotic refutation of Kahn's Conjecture 1.2 for every uniformity $k\ge3$**, and **Theorem 2** (heavy–light multiplicity separation and parts (i)–(ii), including $\chi'_\ell(H_{\mathrm{light}})\le D+2$) in Lean 4.35.0 + Mathlib under [`lean/`](lean/) (`17` files, `3,536` lines, `0 sorry`, `0` custom axioms, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only, `4` main theorems + `4` native Mathlib `rfl` Spec-Gates + `verified_bundle`, independently verified across `lake --wfail build KahnDisproof`, `leanchecker --from-export` (`12.75s`), `leanchecker-paranoid --from-export` (`16.23s`), and Rust `nanoda_bin` checking `13,529` declarations in `2.95s` with `0` errors).
 

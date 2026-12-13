@@ -20,14 +20,14 @@
       "affiliations": []
     }
   ],
-  "version": "1.2.0",
-  "publication_date": "2026-12-13",
+  "version": "1.2.1",
+  "publication_date": "2026-12-14",
   "upload_type": "publication",
   "publication_type": "preprint",
   "license": "MIT",
   "access_right": "open",
   "language": "eng",
-  "description": "<p>For every integer q ≥ 2 we construct a 3-uniform multihypergraph with maximum degree D = 3q, fractional chromatic index F = D and ordinary chromatic index at least D + D/247737603. The same lower bound holds for the list chromatic index. Adjoining private vertices to each support preserves all conflicts and gives examples with every maximum codegree up to k equal to D for each fixed k ≥ 3. This disproves Kahn's Conjecture 1.2 at every such uniformity.</p>\n<p>The fractional coloring gives each coordinate three units of weight, distributed over the six perfect matchings of the Petersen graph. Equations on repeated triples test Boolean linearity and preservation of intersections. A stability estimate assigns every matching to one coordinate and bounds its use of Petersen edges from other coordinates by the number of designated points it misses. Since a Petersen graph has no proper three-edge-coloring, summing this estimate forces a linear excess.</p>\n<p>When every multiplicity is either one or at least D/8, the lower bound loses at most 97 colors. For D &gt; 8 the heavy part admits an ordinary D-coloring and the simple linear part has list chromatic index at most D + O(D<sup>510/511</sup>). Both parts and their union have fractional chromatic index D. The union violates both the bounded triple codegree and the heavy-pair ball growth hypotheses for a power saving above F at every fixed admissible exponent and all sufficiently large D.</p>\n<p>With all multiplicities at least D/8 and at most four supports through each point, the ordinary index can be at least D + √D/8973930 − 5 even when F = D. We also construct simple cubic bipartite expanders on 35 times the central binomial coefficient (2b choose b) vertices per shore with vertex expansion factor at least 1 + 1/3780 up to half a shore. Their clique blow-ups of block size b have ordinary and fractional chromatic numbers 2b, while the b-fold list chromatic number of the base graph is at least 2b + √b/66010. A square-root excess persists for distinct lists within every block for all sufficiently large b.</p>",
+  "description": "<p>For all integers D ≥ 3 and 1 ≤ u ≤ D we construct a D-regular tripartite multihypergraph of triples with maximum pair codegree and maximum multiplicity both equal to u. Its edges admit a double cover by 2D perfect matchings, yet every edge coloring uses at least D + cu colors for an absolute c &gt; 0. Taking u = D disproves Kahn's conjecture that the ordinary and fractional chromatic indices are asymptotic at fixed uniformity. On replacing every edge by b copies, the chromatic index is bD for even b and at least bD + cu for odd b. For each ε &gt; 0 a linear gap is possible on exp(O_ε(D^ε)) vertices. We also obtain an ordinary excess of order at least √D when all multiplicities are at least D/8, and a sharp list excess of order √b above 2b for blow-ups of cubic bipartite expanders on O(b) vertices by b-cliques.</p>",
   "keywords": [
     "chromatic index",
     "fractional chromatic index",
