@@ -1,6 +1,12 @@
 module
 
 public import KahnDisproof.Split
+public import KahnDisproof.Sampling
+public import KahnDisproof.Pure
+public import KahnDisproof.Transfer
+public import KahnDisproof.Cap
+public import KahnDisproof.Asymptotics
+public import KahnDisproof.CubicExcess
 
 @[expose] public section
 
@@ -147,5 +153,29 @@ theorem kahn_conjecture_false : SpecGate.kahn_conjecture_false := by
     obtain ⟨a,ha,ht⟩ := h₀ V E H _ hu hf hb
     apply gap_contradiction (by omega : 0 < 3 * q) _ ht
     first | exact hp a ha | exact hl a ha
+
+theorem kahn_list_sampling_upper_bound : SpecGate.kahn_list_sampling_upper_bound :=
+  Sampling.coloring
+
+theorem kahn_pure_large_multiplicities : SpecGate.kahn_pure_large_multiplicities :=
+  Pure.existence
+
+theorem kahn_transfer_lemma : SpecGate.kahn_transfer_lemma :=
+  Replacement.existence
+
+theorem kahn_prescribed_codegrees_replication : SpecGate.kahn_prescribed_codegrees_replication :=
+  Digit.cap
+
+theorem kahn_shorter_addresses_vertex_bound : SpecGate.kahn_shorter_addresses_vertex_bound :=
+  Digit.shorter
+
+theorem kahn_subexponential_linear_excess : SpecGate.kahn_subexponential_linear_excess :=
+  Digit.subexponential
+
+theorem kahn_polynomial_size_near_linear_excess : SpecGate.kahn_polynomial_size_near_linear_excess :=
+  Digit.polynomial
+
+theorem kahn_cubic_expander_list_excess : SpecGate.kahn_cubic_expander_list_excess :=
+  Cubic.existence
 
 end KahnDisproof

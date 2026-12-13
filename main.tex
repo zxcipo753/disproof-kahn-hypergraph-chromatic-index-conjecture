@@ -20,7 +20,7 @@
 
 \title{A linear gap between the chromatic and fractional chromatic indices of uniform multihypergraphs}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{14 December 2026}
+\date{December 14, 2026}
 \hypersetup{
   pdftitle={A linear gap between the chromatic and fractional chromatic indices of uniform multihypergraphs},
   pdfauthor={Qian Peng and Peiwei Wu}
@@ -1500,31 +1500,49 @@ is uniformly \(o(b)\).
 \section*{Verification}
 
 All the general bounds above have proofs independent of computation.
-The Lean~4 supplement proves the following bounds
-for the same constructions, with its own choices of permutations.
+The companion Lean~4 formalization (\path{KahnDisproof}, 55 source
+files, 9\,921 lines in Lean~4.35.0 with Mathlib) proves twelve
+exported theorems in \path{KahnDisproof/Main.lean} without external
+combinatorial hypotheses:
 \begin{itemize}
 \item Theorem~\ref{thm:main} and Corollary~\ref{cor:all} with excess
 \(D/247\,737\,603\), and the failure of both asymptotic comparisons
-with \(F\) for each \(k\ge3\).
+with \(F\) in~\eqref{eq:conj} for each \(k\ge3\).
 \item Theorem~\ref{thm:split} with excess \(D/247\,737\,603-97\)
-and parts (i) and (ii), including the \(D+2\) list bound.
+and parts~\textup{(i)} and~\textup{(ii)}, including the \(D+2\) list
+bound.
+\item Lemma~\ref{lem:transfer}, Theorem~\ref{thm:cap} with the exact
+odd-replication excess \(u/400\,000\,000\), and all three clauses of
+Corollary~\ref{cor:size} (explicitly parameterized with
+\(C_{\mathrm{abs}}=200\,000\), subexponential order with linear
+excess, and polynomial order with near-linear excess).
+\item Theorem~\ref{thm:pure} with excess
+\(\sqrt D/2\,283\,120-5\), Theorem~\ref{thm:cubic} for both
+\(n=\binom{2b}{b}\) and \(n=600b\) (including distinct-list failure
+for \(b\ge1.6\times10^9\)), and Proposition~\ref{prop:sample}.
 \end{itemize}
-The four results in \path{KahnDisproof/Main.lean} concern
-finite labeled systems. The fractional conclusions include both a
-cover and optimality. The list conclusions quantify over lists of
-natural numbers, sufficient by relabeling a finite palette.
-\path{KahnDisproof/Audit.lean} expands the statements into finite
-sets, functions and real sums. The proofs use the standard Lean
-axioms of propositional extensionality, choice and quotient soundness.
-No extra combinatorial hypotheses are passed to these results.
+The fractional conclusions include both a cover and optimality, and
+the list conclusions quantify over lists of natural numbers, which
+suffices by relabeling a finite palette. \path{KahnDisproof/Audit.lean}
+provides twelve definitional (\texttt{rfl}) specification equalities
+expanding every theorem into finite sets, functions, and real sums,
+together with their conjunction \texttt{verified\_bundle} (25 audited
+targets in all). Every target uses only the standard Lean axioms of
+propositional extensionality, choice, and quotient soundness (zero
+\texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide})
+and is independently replayed from the exported proof archive by
+\texttt{leanchecker}, \texttt{leanchecker-paranoid}, and the Rust
+checker \texttt{nanoda\_bin} across 21\,701 declarations with zero
+errors.
 
-The improved constants, equality and replication arguments, part (iii) of
-Theorem~\ref{thm:split}, and Sections~\ref{sec:cap}--\ref{sec:sampling}
-are proved on paper. The Python checks include an explicit double
-cover at \(q=2\), small Boolean and graph instances, and tests of
-the replacement arrays. They do not enumerate arbitrary colorings
-of the construction. The supplement identifies the exact statements
-and the finite tests.
+The tightened constants in Theorem~\ref{thm:main},
+Corollary~\ref{cor:all}, and Theorem~\ref{thm:split},
+part~\textup{(iii)} of Theorem~\ref{thm:split}, and
+Proposition~\ref{prop:disc} (which invokes the Lovett--Meka partial
+coloring lemma) are proved on paper. The companion Python scripts
+check an explicit double cover at \(q=2\), small Boolean and graph
+instances, replacement arrays, and half-subset moment cases; they do
+not enumerate arbitrary colorings of the constructions.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.

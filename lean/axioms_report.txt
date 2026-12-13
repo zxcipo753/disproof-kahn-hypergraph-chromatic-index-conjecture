@@ -1,9 +1,35 @@
 'KahnDisproof.Audit.spec_gate_kahn_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.Audit.spec_gate_kahn_cubic_expander_list_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'KahnDisproof.Audit.spec_gate_kahn_disproof_all_uniformities' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahnDisproof.Audit.spec_gate_kahn_disproof_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahnDisproof.Audit.spec_gate_kahn_heavy_light_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.Audit.spec_gate_kahn_list_sampling_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.Audit.spec_gate_kahn_polynomial_size_near_linear_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahnDisproof.Audit.spec_gate_kahn_prescribed_codegrees_replication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahnDisproof.Audit.spec_gate_kahn_pure_large_multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.Audit.spec_gate_kahn_shorter_addresses_vertex_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahnDisproof.Audit.spec_gate_kahn_subexponential_linear_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KahnDisproof.Audit.spec_gate_kahn_transfer_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahnDisproof.Audit.verified_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahnDisproof.kahn_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.kahn_cubic_expander_list_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahnDisproof.kahn_disproof_all_uniformities' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahnDisproof.kahn_disproof_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
 'KahnDisproof.kahn_heavy_light_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.kahn_list_sampling_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.kahn_polynomial_size_near_linear_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.kahn_prescribed_codegrees_replication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.kahn_pure_large_multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.kahn_shorter_addresses_vertex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.kahn_subexponential_linear_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KahnDisproof.kahn_transfer_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -30,17 +30,24 @@ AXIOMS = re.compile(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]")
 EMPTY = re.compile(r"'([^']+)' does not depend on any axioms")
 TOOLS = ("lean", "leanexport", "leanchecker", "leanchecker-paranoid", "nanoda_bin")
 
-MAIN_TARGETS = [
+HEADLINE_TARGETS = [
     "KahnDisproof.kahn_disproof_triples",
     "KahnDisproof.kahn_disproof_all_uniformities",
     "KahnDisproof.kahn_conjecture_false",
     "KahnDisproof.kahn_heavy_light_split",
-    "KahnDisproof.Audit.spec_gate_kahn_disproof_triples",
-    "KahnDisproof.Audit.spec_gate_kahn_disproof_all_uniformities",
-    "KahnDisproof.Audit.spec_gate_kahn_conjecture_false",
-    "KahnDisproof.Audit.spec_gate_kahn_heavy_light_split",
-    "KahnDisproof.Audit.verified_bundle",
+    "KahnDisproof.kahn_list_sampling_upper_bound",
+    "KahnDisproof.kahn_pure_large_multiplicities",
+    "KahnDisproof.kahn_transfer_lemma",
+    "KahnDisproof.kahn_prescribed_codegrees_replication",
+    "KahnDisproof.kahn_shorter_addresses_vertex_bound",
+    "KahnDisproof.kahn_subexponential_linear_excess",
+    "KahnDisproof.kahn_polynomial_size_near_linear_excess",
+    "KahnDisproof.kahn_cubic_expander_list_excess",
 ]
+SPEC_GATES = [
+    "KahnDisproof.Audit.spec_gate_" + name.rsplit(".", 1)[1] for name in HEADLINE_TARGETS
+]
+EXPORT_TARGETS = [*HEADLINE_TARGETS, *SPEC_GATES, "KahnDisproof.Audit.verified_bundle"]
 
 
 def require(condition, message):
@@ -70,6 +77,52 @@ def checked(cmd, env, *, stdin=None):
     return proc.stdout
 
 
+def audit_inventory():
+    def source(stem):
+        return (ROOT / PACKAGE / (stem + ".lean")).read_text(encoding="utf-8")
+
+    specs, main, audit = map(source, ("SpecGate", "Main", "Audit"))
+    required = Counter(n.rsplit(".", 1)[1] for n in HEADLINE_TARGETS)
+    declared = Counter(re.findall(r"^def (kahn_\w+) : Prop :=", specs, re.M))
+    exported = Counter(re.findall(r"^theorem (kahn_\w+) : SpecGate\.\1 :=", main, re.M))
+    gates = Counter(re.findall(r"^theorem spec_gate_(kahn_\w+) :\s*SpecGate\.\1 =", audit, re.M))
+    require(len(required) == len(HEADLINE_TARGETS), "Duplicate headline target")
+    for label, inventory in (("declarations", declared), ("proofs", exported), ("gates", gates)):
+        require(inventory == required,
+                f"Wrong {label}: missing={required - inventory}, extra={inventory - required}")
+    require(Counter(PRINT.findall(audit)) == Counter(EXPORT_TARGETS), "Wrong audit queries")
+    wrappers = set(re.findall(r"^def (\w+)\b", specs, re.M))
+    for name in required:
+        block = audit.split("theorem spec_gate_" + name + " :", 1)[1].split("\ntheorem ", 1)[0]
+        require(block.rstrip().endswith(":=\n  rfl"), f"Expected definitional gate for {name}")
+        rhs = block.split(f"SpecGate.{name} =", 1)[1]
+        remaining = wrappers.intersection(re.findall(r"\b\w+\b", rhs))
+        require(not remaining, f"Unexpanded definitions in {name}: {sorted(remaining)}")
+    bundle = audit.split("theorem verified_bundle :", 1)[1].split("\nend ", 1)[0]
+    for namespace in ("SpecGate", PACKAGE):
+        names = re.findall(rf"\b{namespace}\.(kahn_\w+)", bundle)
+        require(Counter(names) == required, f"Wrong {namespace} inventory in verified_bundle")
+
+
+def audit_imports(imports):
+    """Check the project modules reachable from the library entry point."""
+    visited, active = set(), set()
+
+    def visit(module):
+        require(module in imports, f"Missing source for {module}")
+        require(module not in active, f"Import cycle at {module}")
+        if module in visited:
+            return
+        active.add(module)
+        for dependency in imports[module]:
+            visit(dependency)
+        active.remove(module)
+        visited.add(module)
+
+    visit(PACKAGE)
+    require(visited == imports.keys(), f"Unreachable modules: {sorted(imports.keys() - visited)}")
+
+
 def source_audit():
     files = sorted(
         p
@@ -77,10 +130,16 @@ def source_audit():
         if not {".lake", ".git", "_refs"}.intersection(p.relative_to(ROOT).parts)
     )
     require(files, "No .lean files found")
-    counts, digests, findings = {}, {}, []
+    counts, digests, findings, imports = {}, {}, [], {}
     for path in files:
         lines = path.read_text(encoding="utf-8").splitlines()
         name = str(path.relative_to(ROOT))
+        header = re.match(r"module\s+(?:public import [\w.]+\s+)+@\[expose\] public section\b",
+                          "\n".join(lines))
+        require(header, f"Unexpected module header in {name}")
+        module = ".".join(path.relative_to(ROOT).with_suffix("").parts)
+        if module == PACKAGE or module.startswith(PACKAGE + "."):
+            imports[module] = re.findall(rf"public import ({PACKAGE}(?:\.\w+)*)\b", header[0])
         counts[name] = len(lines)
         digests[name] = sha256(path)
         for number, line in enumerate(lines, 1):
@@ -92,6 +151,11 @@ def source_audit():
         (ROOT / "lean-toolchain").read_text().strip() == "leanprover/lean4:v" + VERSION,
         "Unexpected Lean toolchain pin",
     )
+    require(sha256(ROOT / "lake-manifest.json") ==
+            "34d3e5481f9c649be53703e4d4481f19d143f18a4f22d48ce934ccd0af4b43aa",
+            "Unexpected dependency manifest")
+    audit_imports(imports)
+    audit_inventory()
     return {
         "file_count": len(files),
         "total_lines": sum(counts.values()),
@@ -105,7 +169,7 @@ def check_axioms(lake, env):
     lean = [lake, "env", "lean", "--stdin"]
     audit_text = (ROOT / PACKAGE / "Audit.lean").read_text(encoding="utf-8")
     explicit = sorted(set(PRINT.findall(audit_text)))
-    for req in MAIN_TARGETS:
+    for req in EXPORT_TARGETS:
         require(req in explicit, f"Missing #print axioms for {req} in Audit.lean")
     query = f"import {PACKAGE}\n" + "".join(f"#print axioms {t}\n" for t in explicit)
     output = checked(lean, env, stdin=query)
@@ -200,6 +264,8 @@ def main():
     report = source_audit()
     print(f"Source audit passed for {report['file_count']} files, {report['total_lines']} lines.", flush=True)
     if args.static_only:
+        print(f"Static inventory passed for {len(HEADLINE_TARGETS)} results, "
+              f"{len(SPEC_GATES)} gates and the bundle. Forbidden constructs: 0.")
         return
 
     env = dict(os.environ)

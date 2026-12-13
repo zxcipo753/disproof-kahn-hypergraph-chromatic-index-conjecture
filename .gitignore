@@ -4,10 +4,11 @@
 *.fdb_latexmk
 *.fls
 *.log
-!lean/build_r20.log
 *.out
 *.synctex.gz
 *.toc
+*.ndjson
+*.ndjson.gz
 __pycache__/
 *.pyc
 .DS_Store

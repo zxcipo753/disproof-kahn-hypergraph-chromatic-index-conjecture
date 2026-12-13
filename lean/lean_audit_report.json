@@ -1,7 +1,12 @@
 {
-  "archive_sha256": "a7047fa1e273deae447a837cd226078acfe1c59ebefab622109bbb12cb9dd39e",
+  "archive_sha256": "878a233cd5398cc81703e026668ff4e79560412b1a03cf0a50166046ff12293e",
   "axioms": {
     "KahnDisproof.Audit.spec_gate_kahn_conjecture_false": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.spec_gate_kahn_cubic_expander_list_excess": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -21,12 +26,52 @@
       "Quot.sound",
       "propext"
     ],
+    "KahnDisproof.Audit.spec_gate_kahn_list_sampling_upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.spec_gate_kahn_polynomial_size_near_linear_excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.spec_gate_kahn_prescribed_codegrees_replication": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.spec_gate_kahn_pure_large_multiplicities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.spec_gate_kahn_shorter_addresses_vertex_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.spec_gate_kahn_subexponential_linear_excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.spec_gate_kahn_transfer_lemma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "KahnDisproof.Audit.verified_bundle": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "KahnDisproof.kahn_conjecture_false": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_cubic_expander_list_excess": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -45,24 +90,75 @@
       "Classical.choice",
       "Quot.sound",
       "propext"
+    ],
+    "KahnDisproof.kahn_list_sampling_upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_polynomial_size_near_linear_excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_prescribed_codegrees_replication": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_pure_large_multiplicities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_shorter_addresses_vertex_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_subexponential_linear_excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_transfer_lemma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ]
   },
   "build": {
     "exit_code": 0,
-    "seconds": 5.75,
+    "seconds": 6.69,
     "warnings": 0
   },
-  "elapsed_seconds": 70.3,
+  "elapsed_seconds": 142.57,
   "explicit_audit_targets": [
     "KahnDisproof.Audit.spec_gate_kahn_conjecture_false",
+    "KahnDisproof.Audit.spec_gate_kahn_cubic_expander_list_excess",
     "KahnDisproof.Audit.spec_gate_kahn_disproof_all_uniformities",
     "KahnDisproof.Audit.spec_gate_kahn_disproof_triples",
     "KahnDisproof.Audit.spec_gate_kahn_heavy_light_split",
+    "KahnDisproof.Audit.spec_gate_kahn_list_sampling_upper_bound",
+    "KahnDisproof.Audit.spec_gate_kahn_polynomial_size_near_linear_excess",
+    "KahnDisproof.Audit.spec_gate_kahn_prescribed_codegrees_replication",
+    "KahnDisproof.Audit.spec_gate_kahn_pure_large_multiplicities",
+    "KahnDisproof.Audit.spec_gate_kahn_shorter_addresses_vertex_bound",
+    "KahnDisproof.Audit.spec_gate_kahn_subexponential_linear_excess",
+    "KahnDisproof.Audit.spec_gate_kahn_transfer_lemma",
     "KahnDisproof.Audit.verified_bundle",
     "KahnDisproof.kahn_conjecture_false",
+    "KahnDisproof.kahn_cubic_expander_list_excess",
     "KahnDisproof.kahn_disproof_all_uniformities",
     "KahnDisproof.kahn_disproof_triples",
-    "KahnDisproof.kahn_heavy_light_split"
+    "KahnDisproof.kahn_heavy_light_split",
+    "KahnDisproof.kahn_list_sampling_upper_bound",
+    "KahnDisproof.kahn_polynomial_size_near_linear_excess",
+    "KahnDisproof.kahn_prescribed_codegrees_replication",
+    "KahnDisproof.kahn_pure_large_multiplicities",
+    "KahnDisproof.kahn_shorter_addresses_vertex_bound",
+    "KahnDisproof.kahn_subexponential_linear_excess",
+    "KahnDisproof.kahn_transfer_lemma"
   ],
   "export": {
     "axioms": [
@@ -70,16 +166,16 @@
       "Quot.sound",
       "propext"
     ],
-    "bytes": 62460339,
+    "bytes": 122143553,
     "decl_counts": {
       "axiom": 3,
-      "ctors": 522,
-      "def": 3757,
-      "opaque": 12,
+      "ctors": 678,
+      "def": 5336,
+      "opaque": 14,
       "quot": 4,
-      "recs": 451,
-      "thm": 8331,
-      "types": 449
+      "recs": 596,
+      "thm": 14476,
+      "types": 594
     },
     "exporter": {
       "name": "lean4export",
@@ -90,79 +186,171 @@
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "lines": 1184439,
-    "seconds": 13.09,
-    "sha256": "d1ea3e3281e9b60b9ded2aa991fb66a4d91419498a580dae1b875da3aef85b6f",
+    "lines": 2300446,
+    "seconds": 24.94,
+    "sha256": "d604e4d5c0ab97b1d26169cafba74d3c9b648ead21b5b9ea56d8cdde9e6e1325",
     "targets": [
       "KahnDisproof.Audit.spec_gate_kahn_conjecture_false",
+      "KahnDisproof.Audit.spec_gate_kahn_cubic_expander_list_excess",
       "KahnDisproof.Audit.spec_gate_kahn_disproof_all_uniformities",
       "KahnDisproof.Audit.spec_gate_kahn_disproof_triples",
       "KahnDisproof.Audit.spec_gate_kahn_heavy_light_split",
+      "KahnDisproof.Audit.spec_gate_kahn_list_sampling_upper_bound",
+      "KahnDisproof.Audit.spec_gate_kahn_polynomial_size_near_linear_excess",
+      "KahnDisproof.Audit.spec_gate_kahn_prescribed_codegrees_replication",
+      "KahnDisproof.Audit.spec_gate_kahn_pure_large_multiplicities",
+      "KahnDisproof.Audit.spec_gate_kahn_shorter_addresses_vertex_bound",
+      "KahnDisproof.Audit.spec_gate_kahn_subexponential_linear_excess",
+      "KahnDisproof.Audit.spec_gate_kahn_transfer_lemma",
       "KahnDisproof.Audit.verified_bundle",
       "KahnDisproof.kahn_conjecture_false",
+      "KahnDisproof.kahn_cubic_expander_list_excess",
       "KahnDisproof.kahn_disproof_all_uniformities",
       "KahnDisproof.kahn_disproof_triples",
-      "KahnDisproof.kahn_heavy_light_split"
+      "KahnDisproof.kahn_heavy_light_split",
+      "KahnDisproof.kahn_list_sampling_upper_bound",
+      "KahnDisproof.kahn_polynomial_size_near_linear_excess",
+      "KahnDisproof.kahn_prescribed_codegrees_replication",
+      "KahnDisproof.kahn_pure_large_multiplicities",
+      "KahnDisproof.kahn_shorter_addresses_vertex_bound",
+      "KahnDisproof.kahn_subexponential_linear_excess",
+      "KahnDisproof.kahn_transfer_lemma"
     ],
-    "total_exported_decls": 13529
+    "total_exported_decls": 21701
   },
-  "file_count": 17,
+  "file_count": 55,
   "forbidden_constructs": 0,
   "leanchecker-paranoid_from_export": {
     "exit_code": 0,
     "output": "Lean default kernel accepts the solution",
-    "seconds": 16.23
+    "seconds": 42.84
   },
   "leanchecker_from_export": {
     "exit_code": 0,
     "output": "Lean default kernel accepts the solution",
-    "seconds": 12.75
+    "seconds": 31.75
   },
   "nanoda_bin": {
-    "declarations": 13529,
+    "declarations": 21701,
     "errors": 0,
     "exit_code": 0,
-    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 13529 declarations with no errors",
-    "seconds": 2.95,
-    "threads": 3
+    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 21701 declarations with no errors",
+    "seconds": 6.68,
+    "threads": 4
   },
   "per_file_lines": {
     "KahnDisproof.lean": 5,
-    "KahnDisproof/Audit.lean": 198,
+    "KahnDisproof/Addresses.lean": 140,
+    "KahnDisproof/ArrayColor.lean": 165,
+    "KahnDisproof/Asymptotics.lean": 151,
+    "KahnDisproof/Audit.lean": 470,
+    "KahnDisproof/Bank.lean": 187,
     "KahnDisproof/Basic.lean": 258,
+    "KahnDisproof/Blocks.lean": 112,
+    "KahnDisproof/Cap.lean": 74,
     "KahnDisproof/Construction.lean": 317,
     "KahnDisproof/Counting.lean": 182,
     "KahnDisproof/Cover.lean": 190,
+    "KahnDisproof/CubicDecode.lean": 134,
+    "KahnDisproof/CubicExcess.lean": 149,
+    "KahnDisproof/CubicExpansion.lean": 180,
+    "KahnDisproof/CubicJobs.lean": 149,
+    "KahnDisproof/CubicLists.lean": 155,
+    "KahnDisproof/CubicWires.lean": 172,
+    "KahnDisproof/DigitCount.lean": 138,
+    "KahnDisproof/DigitDecode.lean": 182,
+    "KahnDisproof/DigitGround.lean": 233,
+    "KahnDisproof/DigitMode.lean": 120,
+    "KahnDisproof/DigitModel.lean": 191,
+    "KahnDisproof/DigitRows.lean": 223,
+    "KahnDisproof/DigitSchedule.lean": 205,
     "KahnDisproof/Escape.lean": 331,
-    "KahnDisproof/Main.lean": 151,
+    "KahnDisproof/Factor.lean": 167,
+    "KahnDisproof/FiniteDraw.lean": 56,
+    "KahnDisproof/HalfMoments.lean": 103,
+    "KahnDisproof/HalfSample.lean": 107,
+    "KahnDisproof/HalfSwap.lean": 143,
+    "KahnDisproof/Main.lean": 181,
     "KahnDisproof/Mode.lean": 209,
     "KahnDisproof/Moment.lean": 180,
+    "KahnDisproof/OddPetersen.lean": 195,
+    "KahnDisproof/Palette.lean": 88,
     "KahnDisproof/Petersen.lean": 274,
     "KahnDisproof/Ports.lean": 249,
+    "KahnDisproof/Pure.lean": 173,
+    "KahnDisproof/PureGraph.lean": 210,
+    "KahnDisproof/PureLoss.lean": 156,
+    "KahnDisproof/Rademacher.lean": 110,
+    "KahnDisproof/Regularize.lean": 197,
+    "KahnDisproof/Replication.lean": 172,
     "KahnDisproof/Rows.lean": 196,
-    "KahnDisproof/SpecGate.lean": 139,
+    "KahnDisproof/Sampling.lean": 169,
+    "KahnDisproof/Scaling.lean": 117,
+    "KahnDisproof/SharpPorts.lean": 153,
+    "KahnDisproof/SpecGate.lean": 285,
     "KahnDisproof/Split.lean": 210,
     "KahnDisproof/Tests.lean": 264,
+    "KahnDisproof/Transfer.lean": 216,
+    "KahnDisproof/TransferColors.lean": 168,
+    "KahnDisproof/Transversal.lean": 177,
     "KahnDisproof/Walsh.lean": 183
   },
   "source_sha256": {
     "KahnDisproof.lean": "281f852bd95cc27fa62158f7d539625ae16aa94433a1699e93b23fa4db5477b8",
-    "KahnDisproof/Audit.lean": "7d890c489caa39cb97497b00b98071576884a4020336d743b5c4d5bc25ed2807",
+    "KahnDisproof/Addresses.lean": "c4c3da2e439c994fc853a97a0a73c4f8e1f9483d4dd39f64956537cd0c9b8874",
+    "KahnDisproof/ArrayColor.lean": "02e9e9edad210c6776b412d1eb8fc15e85cefab16d9c1243dbfb48faabcc1c53",
+    "KahnDisproof/Asymptotics.lean": "b526987a6ba11f86f49437a9b3eafb1b7e4f8da5f09ca1dfa1ba477745fd00a3",
+    "KahnDisproof/Audit.lean": "a96020fcc784741d4207559a75fc0a2ee1f8b14267d3fa4b026859224bccf496",
+    "KahnDisproof/Bank.lean": "e2b461782b5a76638068a1b311b5b09e995df1df62369c77d654fccb5ce2c839",
     "KahnDisproof/Basic.lean": "f7e9d911e1139cdc98d94e6a965292c047ded3787abe6b447c9995d74d7d7961",
+    "KahnDisproof/Blocks.lean": "dc95b2a6c0997c62689835b11cec654fbc91951886057b679bb0cf4a9c57dc86",
+    "KahnDisproof/Cap.lean": "b08bfab2bbdabd1d10445a27f43ad66572f2f53a2e02cafd402e133abe1bf812",
     "KahnDisproof/Construction.lean": "5ca7ef04e630e43a6bb7950226090742a44faa67b0c846f4bf17e75159c5f042",
     "KahnDisproof/Counting.lean": "6e76e3dcc18cb9ac52502318ea748bdb00e13f18f024329127dbc96a7d5c24f1",
     "KahnDisproof/Cover.lean": "b460403c2c9a0d6c2b33d9ff3fc1d06d1a0a4eef2347c4e0cad385ed8e096d23",
+    "KahnDisproof/CubicDecode.lean": "d6cc86eedd266b4dc69812ef175f553209d049e1317d37a836c1e448ebf7b2d9",
+    "KahnDisproof/CubicExcess.lean": "1d081aeaffb9880b932db6d8a9a18b1a551fd1d5519f3484fada42a40ffbb771",
+    "KahnDisproof/CubicExpansion.lean": "6439eadfc01efc66f96bc59ac1d1f35d053df149e6291b3b4c9ac2c796a76d05",
+    "KahnDisproof/CubicJobs.lean": "7b293dd427b0792368ed514fdc8d76f72e2e809877953a3ef8f8278e239eb7e8",
+    "KahnDisproof/CubicLists.lean": "4c7ca45817eaa637d219b66ccec926cd0ef0898b1bc253e4c3d9d7cb7b5caa45",
+    "KahnDisproof/CubicWires.lean": "bae0a6696f2d5d1f94f6c70c988ab6b8f11b6b97a335fc59d53398756c5db6cf",
+    "KahnDisproof/DigitCount.lean": "e0ebd626327931e0fb45e725b5ebeab78aa71af9d871d9aa6519af8d05eab50b",
+    "KahnDisproof/DigitDecode.lean": "56b2bfd37f66fe87ac8eda6fc9a3cc368055486f0ec3294a01df0d025b8cddb3",
+    "KahnDisproof/DigitGround.lean": "14d120a315cefae6d07cceb24d2d22c77a35529c6831f3cbc0af0a82b209c81a",
+    "KahnDisproof/DigitMode.lean": "df208a54f2b77838283e15d27bf59574471498ca04db4c92ca61eeb6bd7ec13b",
+    "KahnDisproof/DigitModel.lean": "5b962a9c402aba8aba8ef447b2078930d641d9554cdbfdb6d98cbb5db9c78ed9",
+    "KahnDisproof/DigitRows.lean": "cf7a5bd4fb0e86cba8e194d6f15a0d202f274ec679affdd93f224465ecb0728c",
+    "KahnDisproof/DigitSchedule.lean": "77cdb86f553e1d7bb6706aed631ce3c38143adfd2bcc679ce6c37c04af6fa6ea",
     "KahnDisproof/Escape.lean": "615046da79c194f9b58758181fe39b89dd135215e78d9ececa75bd795be61820",
-    "KahnDisproof/Main.lean": "ea544ff6aad868c98fb0324e8901d5bea85a7a52bb9480e60416562420eb4dbc",
+    "KahnDisproof/Factor.lean": "23fdf044eaf24d5b9a7cb2bf4beacd9c2ccc88fa11201a753064dce75cda0208",
+    "KahnDisproof/FiniteDraw.lean": "63aa834c589177f059cd3242274f1e6f82beeabf210e0a6daa986b9594cd329d",
+    "KahnDisproof/HalfMoments.lean": "90d495229f36bc13d75d3347dc0a0e1513cc34bc494372cbc0719a679521b4c2",
+    "KahnDisproof/HalfSample.lean": "e4265f8c2d486168060fb0ef64722756d1042bb6fc832d5b5dfd79bd0d79e590",
+    "KahnDisproof/HalfSwap.lean": "1ba54743c3f366720b6bb6755bb2bb80c31b16657a8b959eb63405ffa01ddd27",
+    "KahnDisproof/Main.lean": "1b8971ac6ec8074df6836d4590c8a9aed104b74e945173cc8a6dd9d775da4c92",
     "KahnDisproof/Mode.lean": "2408fe50f83cc20c81b4e0f3495f87847227703f1ca7ff83af6504e5bdc329bf",
     "KahnDisproof/Moment.lean": "c78c68fddd769ba43a158a8c81c603910f31646c8e65a7eb53f0bced4a904ad2",
+    "KahnDisproof/OddPetersen.lean": "de80c6b0bf8e74884605e5556df1caab8885b2de80d6f00bcde1c36dd9ba9449",
+    "KahnDisproof/Palette.lean": "e254fca6edd8f4740366ee12920283398c7c8ef4a6ba29bc1635f7822738a498",
     "KahnDisproof/Petersen.lean": "cc67ab1c9ae780d05e6ec56469790ea1596709155f025c87ac4597b984c5687d",
     "KahnDisproof/Ports.lean": "38e26dd61a5addb9e7728d0e81f9e2b1eeadb81e4ffd4b78098ff27063418426",
+    "KahnDisproof/Pure.lean": "a0fd5c3849f78979c7d611fa51927959497c1e4de2e5e1389b9abd3faff0044c",
+    "KahnDisproof/PureGraph.lean": "d0e7942cbbea9841fe4bad94bd75abee89a6706911f9fe45f6c9695a0501888f",
+    "KahnDisproof/PureLoss.lean": "491bbb2b0b79d62bcd46de1d82c19e901244d396ea534bba139522f99e150a50",
+    "KahnDisproof/Rademacher.lean": "bcbf6ad955319990d372ab05f405f0fa517c3493e93eb0245bf72a2cde0eb692",
+    "KahnDisproof/Regularize.lean": "e22d622967cf984d83ceaa5e829070489fc54ff19030e608ca28eb6516558748",
+    "KahnDisproof/Replication.lean": "7c33f5ac9da738394bad9012e232d52c9c44771ba0d8d4f70429578e73c131aa",
     "KahnDisproof/Rows.lean": "cea52184d6ad20cb7c409713b13dfb99bb473530b77b8b23654761d5f0800fcf",
-    "KahnDisproof/SpecGate.lean": "7fcdcead4f48b683af07159896990817a785ac841a807e494f9a60dae3865fcc",
+    "KahnDisproof/Sampling.lean": "3dcc5b967aeb51f668fc0b0e88de5712238ab41bea682de17b846d71281be18a",
+    "KahnDisproof/Scaling.lean": "a4355892491582ec6eba3389012e832ae442e0a1bf7aa314f755279956f64896",
+    "KahnDisproof/SharpPorts.lean": "ed82436e19fb8fac5e8919923f6be1a28dfe5f06a8f7f24b2e0e14ceaabd78fc",
+    "KahnDisproof/SpecGate.lean": "5ffbc26c041cd72579af54416caa860a9a88ba1165f130f521b61310db46ed4f",
     "KahnDisproof/Split.lean": "bccd6108e58e835afc0f0a1bda95ab2dca8ac0c2694f0ecdef6e21cb2a85cf57",
     "KahnDisproof/Tests.lean": "42f18bc7dd42f384808c41f26e2ab262bd3abbaaec9302a3dbf9569f440f0dde",
+    "KahnDisproof/Transfer.lean": "4cba2d853fa9a5340de1886358f2e66d07f871c10abbb28be853afd52d0474b0",
+    "KahnDisproof/TransferColors.lean": "1f115819600faa50efbbbc4146bc92b9b85b3e933d9814025748a35d2de186a3",
+    "KahnDisproof/Transversal.lean": "9a8efb7cbc6aa781414e0cfa66eab26bda8bfb8496728326a3696c28eaa519e5",
     "KahnDisproof/Walsh.lean": "ab6e3fdf5ee04e43311acd1bda93e88afe19c2f751e186d54c1dc1caf768e291"
   },
-  "total_lines": 3536
+  "total_lines": 9921
 }
