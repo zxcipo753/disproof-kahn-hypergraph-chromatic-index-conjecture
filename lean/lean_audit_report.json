@@ -1,0 +1,168 @@
+{
+  "archive_sha256": "a7047fa1e273deae447a837cd226078acfe1c59ebefab622109bbb12cb9dd39e",
+  "axioms": {
+    "KahnDisproof.Audit.spec_gate_kahn_conjecture_false": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.spec_gate_kahn_disproof_all_uniformities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.spec_gate_kahn_disproof_triples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.spec_gate_kahn_heavy_light_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.Audit.verified_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_conjecture_false": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_disproof_all_uniformities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_disproof_triples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KahnDisproof.kahn_heavy_light_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "build": {
+    "exit_code": 0,
+    "seconds": 5.75,
+    "warnings": 0
+  },
+  "elapsed_seconds": 70.3,
+  "explicit_audit_targets": [
+    "KahnDisproof.Audit.spec_gate_kahn_conjecture_false",
+    "KahnDisproof.Audit.spec_gate_kahn_disproof_all_uniformities",
+    "KahnDisproof.Audit.spec_gate_kahn_disproof_triples",
+    "KahnDisproof.Audit.spec_gate_kahn_heavy_light_split",
+    "KahnDisproof.Audit.verified_bundle",
+    "KahnDisproof.kahn_conjecture_false",
+    "KahnDisproof.kahn_disproof_all_uniformities",
+    "KahnDisproof.kahn_disproof_triples",
+    "KahnDisproof.kahn_heavy_light_split"
+  ],
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 62460339,
+    "decl_counts": {
+      "axiom": 3,
+      "ctors": 522,
+      "def": 3757,
+      "opaque": 12,
+      "quot": 4,
+      "recs": 451,
+      "thm": 8331,
+      "types": 449
+    },
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "lines": 1184439,
+    "seconds": 13.09,
+    "sha256": "d1ea3e3281e9b60b9ded2aa991fb66a4d91419498a580dae1b875da3aef85b6f",
+    "targets": [
+      "KahnDisproof.Audit.spec_gate_kahn_conjecture_false",
+      "KahnDisproof.Audit.spec_gate_kahn_disproof_all_uniformities",
+      "KahnDisproof.Audit.spec_gate_kahn_disproof_triples",
+      "KahnDisproof.Audit.spec_gate_kahn_heavy_light_split",
+      "KahnDisproof.Audit.verified_bundle",
+      "KahnDisproof.kahn_conjecture_false",
+      "KahnDisproof.kahn_disproof_all_uniformities",
+      "KahnDisproof.kahn_disproof_triples",
+      "KahnDisproof.kahn_heavy_light_split"
+    ],
+    "total_exported_decls": 13529
+  },
+  "file_count": 17,
+  "forbidden_constructs": 0,
+  "leanchecker-paranoid_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 16.23
+  },
+  "leanchecker_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 12.75
+  },
+  "nanoda_bin": {
+    "declarations": 13529,
+    "errors": 0,
+    "exit_code": 0,
+    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 13529 declarations with no errors",
+    "seconds": 2.95,
+    "threads": 3
+  },
+  "per_file_lines": {
+    "KahnDisproof.lean": 5,
+    "KahnDisproof/Audit.lean": 198,
+    "KahnDisproof/Basic.lean": 258,
+    "KahnDisproof/Construction.lean": 317,
+    "KahnDisproof/Counting.lean": 182,
+    "KahnDisproof/Cover.lean": 190,
+    "KahnDisproof/Escape.lean": 331,
+    "KahnDisproof/Main.lean": 151,
+    "KahnDisproof/Mode.lean": 209,
+    "KahnDisproof/Moment.lean": 180,
+    "KahnDisproof/Petersen.lean": 274,
+    "KahnDisproof/Ports.lean": 249,
+    "KahnDisproof/Rows.lean": 196,
+    "KahnDisproof/SpecGate.lean": 139,
+    "KahnDisproof/Split.lean": 210,
+    "KahnDisproof/Tests.lean": 264,
+    "KahnDisproof/Walsh.lean": 183
+  },
+  "source_sha256": {
+    "KahnDisproof.lean": "281f852bd95cc27fa62158f7d539625ae16aa94433a1699e93b23fa4db5477b8",
+    "KahnDisproof/Audit.lean": "7d890c489caa39cb97497b00b98071576884a4020336d743b5c4d5bc25ed2807",
+    "KahnDisproof/Basic.lean": "f7e9d911e1139cdc98d94e6a965292c047ded3787abe6b447c9995d74d7d7961",
+    "KahnDisproof/Construction.lean": "5ca7ef04e630e43a6bb7950226090742a44faa67b0c846f4bf17e75159c5f042",
+    "KahnDisproof/Counting.lean": "6e76e3dcc18cb9ac52502318ea748bdb00e13f18f024329127dbc96a7d5c24f1",
+    "KahnDisproof/Cover.lean": "b460403c2c9a0d6c2b33d9ff3fc1d06d1a0a4eef2347c4e0cad385ed8e096d23",
+    "KahnDisproof/Escape.lean": "615046da79c194f9b58758181fe39b89dd135215e78d9ececa75bd795be61820",
+    "KahnDisproof/Main.lean": "ea544ff6aad868c98fb0324e8901d5bea85a7a52bb9480e60416562420eb4dbc",
+    "KahnDisproof/Mode.lean": "2408fe50f83cc20c81b4e0f3495f87847227703f1ca7ff83af6504e5bdc329bf",
+    "KahnDisproof/Moment.lean": "c78c68fddd769ba43a158a8c81c603910f31646c8e65a7eb53f0bced4a904ad2",
+    "KahnDisproof/Petersen.lean": "cc67ab1c9ae780d05e6ec56469790ea1596709155f025c87ac4597b984c5687d",
+    "KahnDisproof/Ports.lean": "38e26dd61a5addb9e7728d0e81f9e2b1eeadb81e4ffd4b78098ff27063418426",
+    "KahnDisproof/Rows.lean": "cea52184d6ad20cb7c409713b13dfb99bb473530b77b8b23654761d5f0800fcf",
+    "KahnDisproof/SpecGate.lean": "7fcdcead4f48b683af07159896990817a785ac841a807e494f9a60dae3865fcc",
+    "KahnDisproof/Split.lean": "bccd6108e58e835afc0f0a1bda95ab2dca8ac0c2694f0ecdef6e21cb2a85cf57",
+    "KahnDisproof/Tests.lean": "42f18bc7dd42f384808c41f26e2ab262bd3abbaaec9302a3dbf9569f440f0dde",
+    "KahnDisproof/Walsh.lean": "ab6e3fdf5ee04e43311acd1bda93e88afe19c2f751e186d54c1dc1caf768e291"
+  },
+  "total_lines": 3536
+}

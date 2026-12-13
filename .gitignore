@@ -13,3 +13,4 @@ __pycache__/
 *_LOCAL_ONLY*
 _tmp_*
 release/
+lean/.lake/
