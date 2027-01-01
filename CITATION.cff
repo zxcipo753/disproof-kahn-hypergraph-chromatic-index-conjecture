@@ -1,5 +1,6 @@
 cff-version: "1.2.0"
-message: "Please cite the preprint when using this manuscript or its companion code."
+message: "Please cite the preprint when using this manuscript, its Lean 4 formalization, or its companion code."
+type: software
 title: "A linear gap between the chromatic and fractional chromatic indices of uniform multihypergraphs"
 authors:
   - family-names: "Peng"
@@ -9,10 +10,14 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.3.0"
-date-released: "2026-12-14"
+version: "1.3.1"
+date-released: "2026-12-13"
 license: "MIT"
 repository-code: "https://github.com/zxcipo753/disproof-kahn-hypergraph-chromatic-index-conjecture"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25130548"
+    description: "Zenodo concept DOI for all versions of this work"
 keywords:
   - "chromatic index"
   - "fractional edge coloring"

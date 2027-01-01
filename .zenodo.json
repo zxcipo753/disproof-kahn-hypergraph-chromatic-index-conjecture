@@ -1,33 +1,30 @@
 {
   "title": "A linear gap between the chromatic and fractional chromatic indices of uniform multihypergraphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.3.1",
+  "publication_date": "2026-12-13",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485",
-      "affiliations": []
+      "orcid": "0009-0009-2486-2485"
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669",
-      "affiliations": []
+      "orcid": "0009-0008-3096-1669"
     }
   ],
   "contributors": [
     {
       "name": "Peng, Qian",
       "type": "ContactPerson",
-      "orcid": "0009-0009-2486-2485",
-      "affiliations": []
+      "orcid": "0009-0009-2486-2485"
     }
   ],
-  "version": "1.3.0",
-  "publication_date": "2026-12-14",
-  "upload_type": "publication",
-  "publication_type": "preprint",
-  "license": "MIT",
-  "access_right": "open",
-  "language": "eng",
-  "description": "<p>For all integers D ≥ 3 and 1 ≤ u ≤ D we construct a D-regular tripartite multihypergraph of triples with maximum pair codegree and maximum multiplicity both equal to u. Its edges admit a double cover by 2D perfect matchings, yet every edge coloring uses at least D + cu colors for an absolute c &gt; 0. Taking u = D disproves Kahn's conjecture that the ordinary and fractional chromatic indices are asymptotic at fixed uniformity. On replacing every edge by b copies, the chromatic index is bD for even b and at least bD + cu for odd b. For each ε &gt; 0 a linear gap is possible on exp(O_ε(D^ε)) vertices. We also obtain an ordinary excess of order at least √D when all multiplicities are at least D/8, and a sharp list excess of order √b above 2b for blow-ups of cubic bipartite expanders on O(b) vertices by b-cliques.</p>",
+  "description": "First released on 2026-12-13 (v1 DOI: 10.5281/zenodo.25130549); expanded on 2026-12-14 (v1.3.0 DOI: 10.5281/zenodo.25160216). Version 1.3.1 adds the Lean 4 formalization archive covering all fourteen numbered statements of the manuscript without altering the mathematical results. For all integers D >= 3 and 1 <= u <= D we construct a D-regular tripartite multihypergraph of triples with maximum pair codegree and maximum multiplicity both equal to u. Its edges admit a double cover by 2D perfect matchings, yet every edge coloring uses at least D + cu colors for an absolute c > 0. Taking u = D disproves Kahn's conjecture that the ordinary and fractional chromatic indices are asymptotic at fixed uniformity. On replacing every edge by b copies, the chromatic index is bD for even b and at least bD + cu for odd b. For each epsilon > 0 a linear gap is possible on exp(O_epsilon(D^epsilon)) vertices. We also obtain an ordinary excess of order at least sqrt(D) when all multiplicities are at least D/8, and a sharp list excess of order sqrt(b) above 2b for blow-ups of cubic bipartite expanders on O(b) vertices by b-cliques. The archive includes the manuscript, finite Python verification scripts, and the companion Lean 4 proof archive.",
   "keywords": [
     "chromatic index",
     "fractional chromatic index",
@@ -36,5 +33,18 @@
     "multiple list coloring",
     "Petersen graph",
     "bipartite expanders"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25160216",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/disproof-kahn-hypergraph-chromatic-index-conjecture",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    }
   ]
 }
